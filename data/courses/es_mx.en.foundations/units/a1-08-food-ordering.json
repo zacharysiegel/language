@@ -1,0 +1,914 @@
+{
+  "id": "a1-08-food-ordering",
+  "level": "A1",
+  "order": 8,
+  "title": "Food, drinks and ordering",
+  "objectives": [
+    "I can order food and drinks at a taco stand, a café and a restaurant, and ask for the bill.",
+    "I can conjugate any regular '-ar', '-er' or '-ir' verb in the present from its infinitive alone.",
+    "I can use 'querer' and 'preferir', and explain why their stem 'e' becomes 'ie' in 'quiero' and 'prefiero' but not in 'queremos' and 'preferimos'.",
+    "I can say what there is to eat with 'hay', and talk about amounts with no article, 'un poco de', 'más' and 'otro'.",
+    "I can say what each ordering formula literally means, choose the polite one, and leave the usual tip."
+  ],
+  "vocabulary": [
+    {
+      "target": "comer",
+      "source": "to eat",
+      "part_of_speech": "verb",
+      "note": "A regular '-er' verb: 'como', 'comes', 'come', 'comemos', 'comen'. In Mexico it also means to have 'la comida', the main meal of the early afternoon, so '¿A qué hora comes?' usually asks when you have lunch.",
+      "example": {
+        "target": "Comemos tacos los domingos.",
+        "source": "We eat tacos on Sundays.",
+        "source_literal": "We-eat tacos the Sundays."
+      }
+    },
+    {
+      "target": "tomar",
+      "source": "to drink, to take",
+      "part_of_speech": "verb",
+      "note": "A regular '-ar' verb whose first meaning is 'to take'. It is the everyday Mexican verb for drinking: 'tomo café', 'I drink coffee'. The verb 'beber' also means 'to drink' but sounds formal in Mexico. Asked with no drink named, '¿Tomas?' means 'Do you drink alcohol?'.",
+      "example": {
+        "target": "¿Qué quieres tomar?",
+        "source": "What would you like to drink?",
+        "source_literal": "What you-want to-take?"
+      }
+    },
+    {
+      "target": "querer",
+      "source": "to want",
+      "part_of_speech": "verb",
+      "note": "The stem vowel 'e' becomes 'ie' when stressed: 'quiero', 'quieres', 'quiere', 'quieren', but 'queremos'. Followed by an infinitive it means 'to want to': 'Quiero comer'. With a person as its object it means 'to love'.",
+      "example": {
+        "target": "Quiero un café, por favor.",
+        "source": "I want a coffee, please.",
+        "source_literal": "I-want a coffee, for favor."
+      }
+    },
+    {
+      "target": "preferir",
+      "source": "to prefer",
+      "part_of_speech": "verb",
+      "note": "The stressed stem vowel 'e' becomes 'ie': 'prefiero', 'prefieres', 'prefiere', 'prefieren', but 'preferimos'. Only the second 'e' changes, because the first is never stressed. A choice is offered with 'o', 'or': '¿Prefieres café o jugo?'.",
+      "example": {
+        "target": "Diego prefiere el pollo.",
+        "source": "Diego prefers chicken."
+      }
+    },
+    {
+      "target": "hay",
+      "source": "there is, there are",
+      "part_of_speech": "verb",
+      "note": "A form of the verb 'haber' used with no subject. It is the same for one thing or many: 'hay un taco', 'hay tres tacos'. It is not a form of 'ser' or 'estar'. The 'h' is silent and 'ay' is one syllable, said like English 'eye'.",
+      "example": {
+        "target": "Hay tacos de pollo.",
+        "source": "There are chicken tacos.",
+        "source_literal": "There-is tacos of chicken."
+      }
+    },
+    {
+      "target": "el desayuno",
+      "source": "breakfast",
+      "part_of_speech": "noun",
+      "note": "It is built from 'des-', which undoes, and 'ayuno', 'fast': the meal that breaks the night's fast, the same idea as English 'breakfast'. Said de-sa-YU-no, with the 'y' before a vowel as in 'playa'.",
+      "example": {
+        "target": "El desayuno es a las ocho.",
+        "source": "Breakfast is at eight.",
+        "source_literal": "The breakfast is at the eight."
+      }
+    },
+    {
+      "target": "la comida",
+      "source": "food; lunch",
+      "part_of_speech": "noun",
+      "note": "It is built on 'comer'. It means food in general and, in Mexico, the main meal of the day, eaten from about two to four in the afternoon. English 'lunch' is the nearest word, though 'la comida' is larger and later.",
+      "example": {
+        "target": "La comida es a las tres.",
+        "source": "Lunch is at three.",
+        "source_literal": "The meal is at the three."
+      }
+    },
+    {
+      "target": "la tortilla",
+      "source": "tortilla",
+      "part_of_speech": "noun",
+      "note": "In Mexico it is the thin, flat, round bread made of corn, or of wheat flour in the north, eaten with almost every meal. In Spain the same word names a potato omelet. Said tor-TI-lla, with 'll' as in 'llave'.",
+      "example": {
+        "target": "¿Hay tortillas?",
+        "source": "Are there any tortillas?",
+        "source_literal": "There-is tortillas?"
+      }
+    },
+    {
+      "target": "el taco",
+      "source": "taco",
+      "part_of_speech": "noun",
+      "note": "A soft corn tortilla folded around a filling. The filling follows 'de': 'un taco de pollo', literally 'a taco of chicken'.",
+      "example": {
+        "target": "Un taco de pollo, por favor.",
+        "source": "A chicken taco, please.",
+        "source_literal": "A taco of chicken, for favor."
+      }
+    },
+    {
+      "target": "los frijoles",
+      "source": "beans",
+      "part_of_speech": "noun",
+      "note": "Cited in the plural because beans are almost always spoken of in the plural; one bean is 'el frijol'. The 'j' is [x]. Both forms follow the default stress, fri-JOL and fri-JO-les, so neither has an accent.",
+      "example": {
+        "target": "Hay frijoles para el desayuno.",
+        "source": "There are beans for breakfast.",
+        "source_literal": "There-is beans for the breakfast."
+      }
+    },
+    {
+      "target": "el chile",
+      "source": "chili pepper",
+      "part_of_speech": "noun",
+      "note": "It comes from 'chilli' in Nahuatl, the language of the Aztecs, still spoken in central Mexico. It names every hot pepper, fresh or dried. Said CHI-le, with 'ch' as in 'church'.",
+      "example": {
+        "target": "Mariana come tacos con chile.",
+        "source": "Mariana eats tacos with chili."
+      }
+    },
+    {
+      "target": "el pollo",
+      "source": "chicken",
+      "part_of_speech": "noun",
+      "note": "Chicken as food. The 'll' is the same sound as Mexican 'y': PO-yo.",
+      "example": {
+        "target": "No hay pollo hoy.",
+        "source": "There is no chicken today.",
+        "source_literal": "Not there-is chicken today."
+      }
+    },
+    {
+      "target": "el agua",
+      "source": "water",
+      "part_of_speech": "noun",
+      "note": "It is feminine: it takes 'el' and 'un' only because it begins with a stressed 'a' sound, and its adjectives stay feminine ('el agua fría', 'las aguas'). When ordering, one bottle or glass is 'un agua'.",
+      "example": {
+        "target": "Un vaso de agua, por favor.",
+        "source": "A glass of water, please.",
+        "source_literal": "A glass of water, for favor."
+      }
+    },
+    {
+      "target": "el refresco",
+      "source": "soft drink",
+      "part_of_speech": "noun",
+      "note": "Any sweet carbonated drink, such as a cola. It is related to 'fresco', 'cool' or 'fresh': a drink that refreshes. The first 'r' starts the word, so it is trilled.",
+      "example": {
+        "target": "Diego toma un refresco.",
+        "source": "Diego is drinking a soft drink."
+      }
+    },
+    {
+      "target": "el aguacate",
+      "source": "avocado",
+      "part_of_speech": "noun",
+      "note": "It comes from 'ahuacatl' in Nahuatl; Spanish turned the Nahuatl ending '-tl' into '-te'. Said a-gua-CA-te: 'gu' before 'a' is [g] with the 'u' heard as [w], as in 'agua'.",
+      "example": {
+        "target": "Hay aguacate para los tacos.",
+        "source": "There is avocado for the tacos."
+      }
+    },
+    {
+      "target": "el pan",
+      "source": "bread",
+      "part_of_speech": "noun",
+      "note": "The plural is 'los panes'. 'Un pan' is one piece, a roll or a pastry. In Mexico 'el pan dulce', 'the sweet bread', means the sweet rolls eaten with coffee at breakfast or supper.",
+      "example": {
+        "target": "Hay pan y queso.",
+        "source": "There is bread and cheese."
+      }
+    },
+    {
+      "target": "la cuenta",
+      "source": "bill, check",
+      "part_of_speech": "noun",
+      "note": "It is related to the verb 'contar', 'to count', and also means an account at a bank. 'Ue' is a diphthong, so the word has two syllables: CUEN-ta.",
+      "example": {
+        "target": "La cuenta, por favor.",
+        "source": "The check, please.",
+        "source_literal": "The bill, for favor."
+      }
+    },
+    {
+      "target": "la propina",
+      "source": "tip",
+      "part_of_speech": "noun",
+      "note": "Money left for the person who serves you, usually ten to fifteen percent of the bill in a Mexican restaurant.",
+      "example": {
+        "target": "La propina es para el mesero.",
+        "source": "The tip is for the waiter."
+      }
+    },
+    {
+      "target": "para llevar",
+      "source": "to go, to take out",
+      "source_literal": "for to-carry",
+      "part_of_speech": "phrase",
+      "note": "'Llevar' means 'to carry' or 'to take away', and here it stays in the infinitive after 'para', 'for'. The opposite is 'para aquí', 'for here'.",
+      "example": {
+        "target": "Tres tacos para llevar, por favor.",
+        "source": "Three tacos to go, please.",
+        "source_literal": "Three tacos for to-carry, for favor."
+      }
+    },
+    {
+      "target": "el mesero",
+      "source": "waiter",
+      "part_of_speech": "noun",
+      "note": "A woman is 'la mesera'. It is built on 'la mesa', 'the table'. Customers call a waiter 'joven' and a waitress 'señorita', and address both with 'usted'.",
+      "example": {
+        "target": "El mesero es muy amable.",
+        "source": "The waiter is very kind."
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d1",
+      "title": "At the taco stand",
+      "context": "Daniel and Diego stop at a taco stand near their apartment in Mexico City one evening. Luis serves them and uses 'usted' and 'ustedes'.",
+      "lines": [
+        {
+          "speaker": "Luis",
+          "gender": "m",
+          "target": "Buenas noches, jóvenes. ¿Qué quieren?",
+          "source": "Good evening, young men. What would you like?",
+          "source_literal": "Good nights, young-people. What you-want?"
+        },
+        {
+          "speaker": "Diego",
+          "gender": "m",
+          "target": "Tres tacos de pollo, por favor.",
+          "source": "Three chicken tacos, please.",
+          "source_literal": "Three tacos of chicken, for favor."
+        },
+        {
+          "speaker": "Luis",
+          "gender": "m",
+          "target": "¿Con todo?",
+          "source": "With everything?"
+        },
+        {
+          "speaker": "Diego",
+          "gender": "m",
+          "target": "Sí, con todo.",
+          "source": "Yes, with everything."
+        },
+        {
+          "speaker": "Luis",
+          "gender": "m",
+          "target": "¿Y usted, joven?",
+          "source": "And you, young man?"
+        },
+        {
+          "speaker": "Daniel",
+          "gender": "m",
+          "target": "¿Los tacos tienen chile?",
+          "source": "Do the tacos have chili in them?",
+          "source_literal": "The tacos have chili?"
+        },
+        {
+          "speaker": "Luis",
+          "gender": "m",
+          "target": "No, joven. El chile está aquí.",
+          "source": "No, young man. The chili is here."
+        },
+        {
+          "speaker": "Daniel",
+          "gender": "m",
+          "target": "Muy bien. Dos tacos de pollo con todo, por favor.",
+          "source": "All right. Two chicken tacos with everything, please.",
+          "source_literal": "Very well. Two tacos of chicken with everything, for favor."
+        },
+        {
+          "speaker": "Luis",
+          "gender": "m",
+          "target": "¿Y para tomar?",
+          "source": "And to drink?",
+          "source_literal": "And for to-take?"
+        },
+        {
+          "speaker": "Diego",
+          "gender": "m",
+          "target": "Un refresco, por favor.",
+          "source": "A soft drink, please.",
+          "source_literal": "A soft-drink, for favor."
+        },
+        {
+          "speaker": "Daniel",
+          "gender": "m",
+          "target": "¿Me da un agua, por favor?",
+          "source": "Can I have a water, please?",
+          "source_literal": "To-me you-give a water, for favor?"
+        },
+        {
+          "speaker": "Luis",
+          "gender": "m",
+          "target": "¿Para aquí o para llevar?",
+          "source": "For here or to go?",
+          "source_literal": "For here or for to-carry?"
+        },
+        {
+          "speaker": "Diego",
+          "gender": "m",
+          "target": "Para aquí.",
+          "source": "For here."
+        },
+        {
+          "speaker": "Luis",
+          "gender": "m",
+          "target": "Aquí tienen. ¡Buen provecho!",
+          "source": "Here you are. Enjoy your meal!",
+          "source_literal": "Here you-have. Good benefit!"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Coffee, juice and the bill",
+      "context": "Sara is visiting Mariana in Mexico City, and they stop at a café in Coyoacán one afternoon. Ximena, the waitress, uses 'usted' and 'ustedes' with them; the friends use 'tú' with each other.",
+      "lines": [
+        {
+          "speaker": "Ximena",
+          "gender": "f",
+          "target": "Buenas tardes. ¿Qué quieren tomar?",
+          "source": "Good afternoon. What would you like to drink?",
+          "source_literal": "Good afternoons. What you-want to-take?"
+        },
+        {
+          "speaker": "Mariana",
+          "gender": "f",
+          "target": "Sara, ¿qué prefieres? ¿Café o jugo?",
+          "source": "Sara, what do you prefer? Coffee or juice?",
+          "source_literal": "Sara, what you-prefer? Coffee or juice?"
+        },
+        {
+          "speaker": "Sara",
+          "gender": "f",
+          "target": "Prefiero café. Quisiera un café con leche, por favor.",
+          "source": "I prefer coffee. I would like a coffee with milk, please.",
+          "source_literal": "I-prefer coffee. I-would-want a coffee with milk, for favor."
+        },
+        {
+          "speaker": "Mariana",
+          "gender": "f",
+          "target": "Yo no tomo café. Un jugo, por favor.",
+          "source": "I don't drink coffee. A juice, please.",
+          "source_literal": "I not take coffee. A juice, for favor."
+        },
+        {
+          "speaker": "Ximena",
+          "gender": "f",
+          "target": "¿Algo más?",
+          "source": "Anything else?",
+          "source_literal": "Something more?"
+        },
+        {
+          "speaker": "Sara",
+          "gender": "f",
+          "target": "Sí. ¿Me da un pan, por favor?",
+          "source": "Yes. Can I have a sweet roll, please?",
+          "source_literal": "Yes. To-me you-give a bread, for favor?"
+        },
+        {
+          "speaker": "Ximena",
+          "gender": "f",
+          "target": "Aquí tienen: un café con leche, un jugo y un pan.",
+          "source": "Here you are: a coffee with milk, a juice and a sweet roll.",
+          "source_literal": "Here you-have: a coffee with milk, a juice and a bread."
+        },
+        {
+          "speaker": "Mariana",
+          "gender": "f",
+          "target": "Señorita, ¿me trae la cuenta, por favor?",
+          "source": "Miss, could you bring me the check, please?",
+          "source_literal": "Miss, to-me you-bring the bill, for favor?"
+        },
+        {
+          "speaker": "Ximena",
+          "gender": "f",
+          "target": "Sí, aquí tiene.",
+          "source": "Yes, here you are.",
+          "source_literal": "Yes, here you-have."
+        },
+        {
+          "speaker": "Sara",
+          "gender": "f",
+          "target": "Mariana, ¿de cuánto es la propina en México?",
+          "source": "Mariana, how much is the tip in Mexico?",
+          "source_literal": "Mariana, of how-much is the tip in Mexico?"
+        },
+        {
+          "speaker": "Mariana",
+          "gender": "f",
+          "target": "Diez o quince por ciento. ¿Tienes la propina?",
+          "source": "Ten or fifteen percent. Do you have the tip?",
+          "source_literal": "Ten or fifteen for hundred. You-have the tip?"
+        },
+        {
+          "speaker": "Sara",
+          "gender": "f",
+          "target": "Sí, aquí está. ¡Gracias, señorita!",
+          "source": "Yes, here it is. Thank you, miss!",
+          "source_literal": "Yes, here it-is. Thanks, miss!"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Breakfast at doña Lupe's",
+      "context": "Sunday morning at doña Lupe's house in Puebla. Daniel is visiting with Mariana and Diego. Daniel uses 'usted' with doña Lupe, and she uses 'tú' with all three.",
+      "lines": [
+        {
+          "speaker": "Lupe",
+          "gender": "f",
+          "target": "Buenos días, Daniel. ¿Tienes hambre?",
+          "source": "Good morning, Daniel. Are you hungry?",
+          "source_literal": "Good days, Daniel. You-have hunger?"
+        },
+        {
+          "speaker": "Daniel",
+          "gender": "m",
+          "target": "Sí, doña Lupe. ¿Qué hay de desayuno?",
+          "source": "Yes, doña Lupe. What is there for breakfast?",
+          "source_literal": "Yes, doña Lupe. What there-is of breakfast?"
+        },
+        {
+          "speaker": "Lupe",
+          "gender": "f",
+          "target": "Hay frijoles, tortillas, queso y pan. También hay aguacate.",
+          "source": "There are beans, tortillas, cheese and bread. There is also avocado.",
+          "source_literal": "There-is beans, tortillas, cheese and bread. Also there-is avocado."
+        },
+        {
+          "speaker": "Daniel",
+          "gender": "m",
+          "target": "¿Ustedes comen frijoles en el desayuno?",
+          "source": "Do you all eat beans for breakfast?",
+          "source_literal": "You eat beans in the breakfast?"
+        },
+        {
+          "speaker": "Mariana",
+          "gender": "f",
+          "target": "Sí, comemos frijoles con tortillas. ¡Y con chile!",
+          "source": "Yes, we eat beans with tortillas. And with chili!"
+        },
+        {
+          "speaker": "Lupe",
+          "gender": "f",
+          "target": "¿Quieres café o leche, Daniel?",
+          "source": "Would you like coffee or milk, Daniel?",
+          "source_literal": "You-want coffee or milk, Daniel?"
+        },
+        {
+          "speaker": "Daniel",
+          "gender": "m",
+          "target": "Prefiero café, gracias.",
+          "source": "I prefer coffee, thank you.",
+          "source_literal": "I-prefer coffee, thanks."
+        },
+        {
+          "speaker": "Diego",
+          "gender": "m",
+          "target": "Abuela, ¿hay jugo?",
+          "source": "Grandma, is there any juice?",
+          "source_literal": "Grandmother, there-is juice?"
+        },
+        {
+          "speaker": "Lupe",
+          "gender": "f",
+          "target": "No, Diego, no hay jugo. Hay café y leche.",
+          "source": "No, Diego, there is no juice. There is coffee and milk.",
+          "source_literal": "No, Diego, not there-is juice. There-is coffee and milk."
+        },
+        {
+          "speaker": "Diego",
+          "gender": "m",
+          "target": "Un vaso de leche, por favor.",
+          "source": "A glass of milk, please.",
+          "source_literal": "A glass of milk, for favor."
+        },
+        {
+          "speaker": "Lupe",
+          "gender": "f",
+          "target": "Daniel, ¿quieres otra tortilla?",
+          "source": "Daniel, would you like another tortilla?",
+          "source_literal": "Daniel, you-want other tortilla?"
+        },
+        {
+          "speaker": "Daniel",
+          "gender": "m",
+          "target": "Sí, gracias. Y un poco de queso, por favor.",
+          "source": "Yes, thank you. And a little cheese, please.",
+          "source_literal": "Yes, thanks. And a little of cheese, for favor."
+        },
+        {
+          "speaker": "Lupe",
+          "gender": "f",
+          "target": "Aquí tienes. ¡Buen provecho!",
+          "source": "Here you are. Enjoy your meal!",
+          "source_literal": "Here you-have. Good benefit!"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Spelling and sound: verb forms, 'ie' and the words of this unit",
+      "explanation": "No new rule is needed in this unit. Every word is read with the sound rules of unit 1 and the stress rule of unit 2: a word ending in a vowel, 'n' or 's' is stressed on the second to last syllable, any other word on the last, and a written accent marks every word that breaks this default.\n\nThe present forms of regular verbs show the stress rule at work, and the rule is the key to the next notes. Every infinitive ends in 'r', so it is stressed on the last syllable: ha-BLAR, co-MER, vi-VIR. Every present form of 'hablar', 'comer' and 'vivir' ends in a vowel, 'n' or 's', so it is stressed on its second to last syllable and needs no written accent. Where that syllable falls depends on the length of the form:\n\n- In 'hablo', 'hablas', 'habla' and 'hablan' the second to last syllable is the stem: HA-blo, HA-blas, HA-bla, HA-blan.\n- In 'hablamos' the ending has two syllables, so the stress moves onto the ending: ha-BLA-mos, co-ME-mos, vi-VI-mos.\n\nSo in the present the stem is stressed in four forms and unstressed in the form for 'nosotros'. This is why 'querer' and 'preferir' change their stem in four forms only. Their stressed stem vowel 'e' becomes 'ie', a diphthong: the weak 'i' and the strong 'e' share one syllable, and the 'e' carries the stress. 'Quiero' is QUIE-ro, two syllables, with 'qu' said [k] and the 'u' silent. 'Queremos' is que-RE-mos: the stress is on the ending, so the stem keeps its plain 'e'. In 'prefiero', pre-FIE-ro, only the second 'e' is ever stressed, so only that one changes. The polite form 'quisiera' is qui-SIE-ra, with the same diphthong.\n\nThe food words follow the same rules:\n\n- 'Hay' is one syllable: silent 'h' and the diphthong 'ay', said like English 'eye'. A one-syllable word takes no accent unless it must be told apart from another word spelled the same.\n- 'Aguacate' is a-gua-CA-te. 'Gu' before 'e' or 'i' has a silent 'u', but before 'a' the 'u' is heard as [w], so 'gua' is said as in 'agua'. The 'g' between vowels is [ɣ], the soft 'g'.\n- 'Frijoles' is fri-JO-les and 'frijol' is fri-JOL, both by default: the plural adds a syllable but keeps the stress on the same vowel. The 'j' is [x].\n- 'Pollo', 'tortilla' and 'llevar' have 'll', the same sound as 'y' in 'desayuno'.\n- 'Chile' has 'ch' [tʃ], as in 'church'. 'Refresco' starts with 'r', so the 'r' is trilled.\n- 'Mesero' has an 's' between vowels, and in Spanish 's' is always [s], never the [z] of English 'rose'.\n- 'Cuenta' is CUEN-ta: 'ue' is a diphthong.\n\nThe culture note uses 'la taquería', the taco shop. The default would join 'ia' into a diphthong and stress ta-QUE-ria. Speakers stress the 'i' instead, and a stressed 'i' beside 'a' always takes an accent so that the two vowels stay in separate syllables, as in 'día': ta-que-RÍ-a.\n\nTwo words of this unit come from Nahuatl, the language of the Aztecs, which is still spoken in central Mexico. 'El chile' comes from 'chilli', and 'el aguacate' from 'ahuacatl', where Spanish replaced the Nahuatl ending '-tl' with '-te'.",
+      "table": {
+        "headers": ["Word", "Syllables", "Default", "Why"],
+        "rows": [
+          ["comer", "co-MER", "co-MER", "ends in 'r': last syllable; no accent"],
+          ["comen", "CO-men", "CO-men", "ends in 'n': second to last, the stem"],
+          ["comemos", "co-ME-mos", "co-ME-mos", "ends in 's': second to last, now in the ending"],
+          ["quiero", "QUIE-ro", "QUIE-ro", "stem stressed, so its 'e' becomes 'ie'"],
+          ["queremos", "que-RE-mos", "que-RE-mos", "stress on the ending, so the stem keeps 'e'"],
+          ["prefiero", "pre-FIE-ro", "pre-FIE-ro", "only the stressed second 'e' becomes 'ie'"],
+          ["hay", "HAY", "one syllable", "'ay' is a diphthong; one syllable, no accent"],
+          ["aguacate", "a-gua-CA-te", "a-gua-CA-te", "'u' heard as [w] before 'a'"],
+          ["frijoles", "fri-JO-les", "fri-JO-les", "plural keeps the stress of 'frijol'"],
+          ["taquería", "ta-que-RÍ-a", "ta-QUE-ria", "stressed 'i' beside 'a' takes the accent"]
+        ]
+      },
+      "examples": [
+        {"target": "Quiero un café.", "source": "I want a coffee."},
+        {"target": "Queremos un café.", "source": "We want a coffee."},
+        {"target": "¿Hay aguacate?", "source": "Is there any avocado?", "source_literal": "There-is avocado?"},
+        {"target": "Prefiero los frijoles.", "source": "I prefer beans."},
+        {"target": "Preferimos el pollo.", "source": "We prefer chicken."}
+      ]
+    },
+    {
+      "title": "The regular present: one set of endings for each kind of verb",
+      "explanation": "A Spanish verb is built from a stem, which carries the meaning, and an ending, which shows who acts and when. Remove '-ar', '-er' or '-ir' from the infinitive and the stem is left: 'habl-', 'com-', 'viv-'. A regular verb is one whose stem never changes, so its infinitive and the endings of its group give every present form. Unit 3 showed these three verbs; this note gives the pattern behind them, which is the same for thousands of verbs.\n\nThe endings follow a few rules:\n\n- The form for 'yo' ends in '-o' in all three groups: 'hablo', 'como', 'vivo'.\n- In the other forms, '-ar' verbs keep the vowel 'a': 'hablas', 'habla', 'hablan'. Verbs in '-er' and '-ir' use 'e': 'comes', 'come', 'comen'; 'vives', 'vive', 'viven'.\n- The form for 'tú' adds '-s', and the form for 'ustedes', 'ellos' and 'ellas' adds '-n', to the form for 'usted', 'él' and 'ella'.\n- The form for 'nosotros' and 'nosotras' uses the vowel of the infinitive: 'hablamos', 'comemos', 'vivimos'.\n\nSo '-er' and '-ir' verbs differ in only one form: 'comemos' but 'vivimos'.\n\nBecause the ending shows the subject, the subject pronoun is usually left out: 'Como tacos' already says 'I eat tacos'. The pronoun is said for contrast ('Yo como pollo y Diego come frijoles'), to make clear which person is meant by 'come' or 'comen', and with 'usted' for courtesy.\n\nOne Spanish present form does the work of several English forms. 'Como' is 'I eat', 'I am eating' and 'I do eat', and with a time word it also states a plan: 'Mañana comemos con la abuela' is 'Tomorrow we are having lunch with grandma'. English builds these meanings with the helpers 'am' and 'do'; Spanish uses the ending alone. A question is the same form with rising intonation: '¿Tomas café?' is 'Do you drink coffee?'.\n\n'Tomar' is a regular '-ar' verb meaning 'to take', and in Mexico it is the everyday verb for drinking: 'Daniel toma café' is 'Daniel drinks coffee'.",
+      "table": {
+        "headers": ["Pronoun", "hablar", "comer", "vivir"],
+        "rows": [
+          ["yo", "hablo", "como", "vivo"],
+          ["tú", "hablas", "comes", "vives"],
+          ["usted, él, ella", "habla", "come", "vive"],
+          ["nosotros, nosotras", "hablamos", "comemos", "vivimos"],
+          ["ustedes, ellos, ellas", "hablan", "comen", "viven"]
+        ]
+      },
+      "examples": [
+        {"target": "Hablamos español en casa.", "source": "We speak Spanish at home.", "source_literal": "We-speak Spanish in house."},
+        {"target": "Ustedes viven en Guadalajara.", "source": "You all live in Guadalajara."},
+        {"target": "Yo como pollo y Diego come frijoles.", "source": "I eat chicken and Diego eats beans."},
+        {"target": "Mañana comemos con la abuela.", "source": "Tomorrow we are having lunch with grandma.", "source_literal": "Tomorrow we-eat with the grandmother."},
+        {"target": "¿Tomas café?", "source": "Do you drink coffee?", "source_literal": "You-take coffee?"},
+        {"target": "Daniel toma café.", "source": "Daniel drinks coffee.", "source_literal": "Daniel takes coffee."}
+      ]
+    },
+    {
+      "title": "Querer and preferir: the stressed 'e' becomes 'ie'",
+      "explanation": "Some verbs change the vowel of their stem. In the first pattern, the stem vowel 'e' becomes 'ie' whenever it is stressed. The endings stay regular; only the stem changes.\n\nThe spelling note of this unit showed where the stress falls in the present: on the stem in the forms for 'yo', 'tú', 'usted', 'él', 'ella', 'ustedes', 'ellos' and 'ellas', and on the ending in the form for 'nosotros' and 'nosotras'. So four forms change and one does not:\n\n- 'querer', to want: 'quiero', 'quieres', 'quiere', 'quieren', but 'queremos'\n- 'preferir', to prefer: 'prefiero', 'prefieres', 'prefiere', 'prefieren', but 'preferimos'\n\nIn 'preferir' only the second 'e' changes, because the first 'e' is never stressed in these forms. The infinitive does not show that a verb changes its stem, so the change is learned with the verb, and the vocabulary notes of this course say so in words. You have already met the same change in 'tener' (unit 6): 'tienes', 'tiene', 'tienen', but 'tenemos'. 'Tener' also has an irregular form for 'yo', 'tengo', which 'querer' and 'preferir' do not.\n\nBoth verbs can be followed by an infinitive, the second verb of a pair. The first verb is conjugated for its subject and the second stays in the infinitive: 'Quiero comer' is 'I want to eat'. English puts 'to' before the second verb; Spanish needs no extra word, because the infinitive ending already does that work. 'Prefiero tomar agua' is 'I prefer to drink water'.\n\n'Quiero' is direct but not rude when it comes with 'por favor', and it is normal at a taco stand. A softer form, 'quisiera', is explained with the ordering formulas below.",
+      "table": {
+        "headers": ["Pronoun", "querer", "preferir"],
+        "rows": [
+          ["yo", "quiero", "prefiero"],
+          ["tú", "quieres", "prefieres"],
+          ["usted, él, ella", "quiere", "prefiere"],
+          ["nosotros, nosotras", "queremos", "preferimos"],
+          ["ustedes, ellos, ellas", "quieren", "prefieren"]
+        ]
+      },
+      "examples": [
+        {"target": "Quiero tacos de pollo.", "source": "I want chicken tacos.", "source_literal": "I-want tacos of chicken."},
+        {"target": "Mariana prefiere el café.", "source": "Mariana prefers coffee."},
+        {"target": "Queremos agua, por favor.", "source": "We want water, please.", "source_literal": "We-want water, for favor."},
+        {"target": "¿Ustedes quieren comer?", "source": "Do you all want to eat?", "source_literal": "You want to-eat?"},
+        {"target": "Prefiero tomar jugo.", "source": "I prefer to drink juice.", "source_literal": "I-prefer to-take juice."},
+        {"target": "Preferimos comer en casa.", "source": "We prefer to eat at home.", "source_literal": "We-prefer to-eat in house."}
+      ]
+    },
+    {
+      "title": "Hay: saying what there is",
+      "explanation": "'Hay' says that something exists or is available: 'Hay pan' is 'There is bread'. It is a form of the verb 'haber' used with no subject at all. English fills the subject slot with the word 'there'; Spanish leaves it empty. Because 'hay' has no subject to agree with, it has one form for one thing or many: 'Hay un taco', 'Hay tres tacos'. It is not a form of 'ser' or 'estar', although English translates it with 'is' and 'are'.\n\nQuestions and negatives work as with any verb:\n\n- A question is the same words with rising intonation: '¿Hay jugo?', 'Is there any juice?'.\n- 'No' goes before 'hay': 'No hay leche', 'There is no milk'.\n- A question word goes first: '¿Qué hay de comer?', 'What is there to eat?', literally 'what there-is of to-eat?'.\n\nIn this question 'de' before an infinitive or the name of a meal says what the food is for: '¿Qué hay de comer?' asks what there is to eat, and '¿Qué hay de desayuno?' asks what there is for breakfast.\n\n'Hay' and 'estar' answer different questions. 'Hay' introduces something new to the conversation, so its noun has no article, an indefinite article ('un', 'una', 'unos', 'unas') or a number: 'Hay un mesero' is 'There is a waiter'. 'Estar' says where a particular thing already known to both speakers is, so its noun has 'el' or 'la': 'El mesero está aquí' is 'The waiter is here'. So 'hay' is not followed by 'el', 'la', 'los' or 'las'.",
+      "table": {
+        "headers": ["Expression", "Literal", "Natural", "Use"],
+        "rows": [
+          ["Hay pan.", "there-is bread", "There is bread.", "something exists or is available"],
+          ["Hay tres tacos.", "there-is three tacos", "There are three tacos.", "one form for one or many"],
+          ["¿Hay agua?", "there-is water?", "Is there any water?", "question by intonation"],
+          ["No hay leche.", "not there-is milk", "There is no milk.", "'no' before 'hay'"],
+          ["El pan está aquí.", "the bread is here", "The bread is here.", "where a known thing is: 'estar'"]
+        ]
+      },
+      "examples": [
+        {"target": "Hay frijoles y queso.", "source": "There are beans and cheese.", "source_literal": "There-is beans and cheese."},
+        {"target": "¿Hay chile?", "source": "Is there any chili?", "source_literal": "There-is chili?"},
+        {"target": "No hay refresco.", "source": "There is no soft drink.", "source_literal": "Not there-is soft-drink."},
+        {"target": "¿Qué hay de comer?", "source": "What is there to eat?", "source_literal": "What there-is of to-eat?"},
+        {"target": "Hay un mesero muy amable.", "source": "There is a very kind waiter.", "source_literal": "There-is a waiter very kind."}
+      ]
+    },
+    {
+      "title": "How much: no article, 'un poco de', 'más' and 'otro'",
+      "explanation": "Spanish uses no article for an amount it does not specify. 'Quiero agua' is 'I want water', and 'Hay frijoles' is 'There are beans'. Where English often adds 'some' or 'any' ('Is there any bread?'), Spanish adds nothing: '¿Hay pan?'. With 'el' or 'la' the noun means a particular thing ('El agua está aquí') or the thing in general ('Diego prefiere el pollo', 'Diego prefers chicken').\n\nWhen ordering, a drink or dish is counted by servings, so it takes 'un' or a number like anything else you can count: 'un café', 'un agua', 'dos refrescos'.\n\nThese words talk about amounts and contents:\n\n- 'Un poco de' is 'a little', followed by a noun with no article: 'un poco de queso'. 'Poco' means 'little', 'un poco' is 'a little', and 'de' links it to the noun as English 'of' does.\n- 'Más', 'more' (unit 2), goes before the noun and never changes: 'más pan', 'más tortillas'.\n- 'Otro' means 'another' or 'other' and agrees with its noun in the four ways an adjective ending in '-o' does (table below). It goes before the noun, and it can follow 'el', 'la', 'los' or 'las': 'la otra tortilla', 'the other tortilla'.\n- 'De' also joins a container to its contents ('un vaso de leche', 'a glass of milk') and a dish to its filling ('tacos de pollo', literally 'tacos of chicken'). English puts the filling first, 'chicken tacos'; Spanish puts it after 'de'.\n\n'Otro' never takes 'un' or 'una'. English 'another' is 'an' and 'other' written as one word, and 'otro' carries that 'an' in its meaning: 'another coffee' is 'otro café', 'another tortilla' is 'otra tortilla'. Saying 'un otro café' is a common beginner's mistake.",
+      "table": {
+        "headers": ["Number", "Masculine", "Feminine"],
+        "rows": [
+          ["Singular", "otro café", "otra tortilla"],
+          ["Plural", "otros tacos", "otras tortillas"]
+        ]
+      },
+      "examples": [
+        {"target": "Un poco de queso, por favor.", "source": "A little cheese, please.", "source_literal": "A little of cheese, for favor."},
+        {"target": "¿Hay más tortillas?", "source": "Are there any more tortillas?", "source_literal": "There-is more tortillas?"},
+        {"target": "Otro refresco, por favor.", "source": "Another soft drink, please.", "source_literal": "Other soft-drink, for favor."},
+        {"target": "Las otras tortillas están aquí.", "source": "The other tortillas are here."},
+        {"target": "Un vaso de leche, por favor.", "source": "A glass of milk, please.", "source_literal": "A glass of milk, for favor."}
+      ]
+    },
+    {
+      "title": "Ordering: the formulas and what they literally say",
+      "explanation": "Ordering in Mexico uses a few fixed formulas. Each is built from words you can analyze, and knowing what the words say tells you how polite each one is.\n\nAsking for something:\n\n- 'Quiero...', 'I want', with 'por favor', is direct and normal at a taco stand.\n- '¿Me da...?' is the most common way to order or to ask for something in a shop. Word for word it is 'to-me you-give?': 'me' means 'to me', a pronoun taught in units 9 and 21, and 'da' is the form of 'dar', 'to give', for 'usted'. Spanish asks in the plain present where English says 'could you' or 'can I have'.\n- '¿Me trae...?' is 'to-me you-bring?', with 'trae' from 'traer', 'to bring'. It asks a waiter to bring something to the table.\n- 'Quisiera...' is the most polite: 'I would like'. It is a form of 'querer' in the imperfect subjunctive, a tense of the subjunctive mood taught in unit 34. Here it softens the request, as 'would' does in English. Use it now as a fixed phrase.\n\nWhat the server asks:\n\n- '¿Algo más?', 'something more?', is 'Anything else?'.\n- '¿Para aquí o para llevar?' is 'For here or to go?'. 'O' means 'or'.\n- '¿Con todo?', 'with everything?', is asked at a taco stand: 'todo' means 'everything', and on tacos it means chopped onion and cilantro.\n- 'Aquí tiene', 'here you-have', is said when handing something to 'usted'; to a group it is 'Aquí tienen', and to someone addressed as 'tú', 'Aquí tienes'.\n\nPaying and eating:\n\n- 'La cuenta, por favor' or '¿Me trae la cuenta?' asks for the bill.\n- The tip is given as 'por ciento', 'percent', literally 'for hundred': 'diez por ciento'. 'Ciento' is the full form of 'cien'.\n- 'Ser de' plus an amount says how large a tip, a bill or a price is: 'La propina es de diez por ciento', literally 'the tip is of ten for hundred', is 'The tip is ten percent'. The question puts 'de' before 'cuánto': '¿De cuánto es la propina?', 'How much is the tip?'.\n- '¡Buen provecho!', 'good benefit!', is said to people who are eating. 'Provecho' means 'benefit'. 'Buen' is 'bueno', 'good', which drops its final '-o' before a masculine singular noun.",
+      "table": {
+        "headers": ["Expression", "Literal", "Natural", "Use"],
+        "rows": [
+          ["Quiero unos tacos.", "I-want some tacos", "I want some tacos.", "direct; fine at a taco stand"],
+          ["¿Me da un jugo?", "to-me you-give a juice?", "Can I have a juice?", "ordering, in shops"],
+          ["¿Me trae la cuenta?", "to-me you-bring the bill?", "Could you bring me the check?", "to a waiter"],
+          ["Quisiera un café.", "I-would-want a coffee", "I would like a coffee.", "the most polite"],
+          ["¿Para aquí o para llevar?", "for here or for to-carry?", "For here or to go?", "the server asks"],
+          ["¿Con todo?", "with everything?", "With everything?", "tacos with onion and cilantro"],
+          ["Aquí tiene.", "here you-have", "Here you are.", "handing something over"],
+          ["¡Buen provecho!", "good benefit!", "Enjoy your meal!", "to people who are eating"]
+        ]
+      },
+      "examples": [
+        {"target": "¿Me da dos tacos de pollo?", "source": "Can I have two chicken tacos?", "source_literal": "To-me you-give two tacos of chicken?"},
+        {"target": "Joven, ¿me trae otro refresco?", "source": "Excuse me, could you bring me another soft drink?", "source_literal": "Young-person, to-me you-bring other soft-drink?"},
+        {"target": "Quisiera un vaso de agua, por favor.", "source": "I would like a glass of water, please.", "source_literal": "I-would-want a glass of water, for favor."},
+        {"target": "Cuatro tacos para llevar, por favor.", "source": "Four tacos to go, please.", "source_literal": "Four tacos for to-carry, for favor."},
+        {"target": "La propina es de diez por ciento.", "source": "The tip is ten percent.", "source_literal": "The tip is of ten for hundred."}
+      ]
+    }
+  ],
+  "culture": {
+    "title": "Meals and eating out in Mexico",
+    "text": "The Mexican day has three meals, and two of them come later than most English speakers expect:\n\n- 'El desayuno', breakfast, is eaten in the morning. It can be a light one of coffee and sweet rolls, called 'pan dulce', or a full plate of beans, tortillas and eggs.\n- 'La comida', the main meal, is eaten from about two to four in the afternoon, often with family, and is the largest meal of the day.\n- 'La cena', supper, comes late in the evening and is usually light: a sweet roll with coffee or milk, or a few tacos.\n\nTwo kinds of place feed most people when they eat out. 'La taquería' is a taco shop or a street stand: you order at the counter, often with 'Quiero...' or '¿Me da...?', and you usually pay when you finish. 'La fonda' is a small family restaurant that serves a set lunch of several courses at a fixed price.\n\nIn a restaurant the waiter is called 'joven', whatever his age, and the waitress 'señorita', and the staff use 'usted' with customers. The bill does not come until you ask for it, because bringing it unasked would seem to hurry you out. Ask with 'La cuenta, por favor' or '¿Me trae la cuenta?'. 'La propina', the tip, is usually ten to fifteen percent in a restaurant; at a taco stand people often leave a few coins.\n\nWhen you pass people who are eating, at the next table or on your way out of a small restaurant, Mexicans say '¡Buen provecho!', literally 'good benefit!', and the diners answer 'Gracias'. Leaving it out can seem cold."
+  },
+  "exercises": [
+    {
+      "type": "match",
+      "prompt": "Match the Spanish with the English",
+      "pairs": [
+        {"target": "el pollo", "source": "chicken"},
+        {"target": "el pan", "source": "bread"},
+        {"target": "los frijoles", "source": "beans"},
+        {"target": "el refresco", "source": "soft drink"},
+        {"target": "la cuenta", "source": "bill"},
+        {"target": "el mesero", "source": "waiter"}
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does 'la propina' mean?",
+      "choices": ["the bill", "the waiter", "the tip", "breakfast"],
+      "answer_index": 2,
+      "explanation": "'La propina' is the money left for the person who serves you. The bill is 'la cuenta'."
+    },
+    {
+      "type": "listening_choice",
+      "audio_target": "Quiero un refresco, por favor.",
+      "choices": ["I want a coffee, please.", "I want a soft drink, please.", "I want some bread, please."],
+      "answer_index": 1
+    },
+    {
+      "type": "listening_choice",
+      "audio_target": "¿Hay frijoles?",
+      "choices": ["Is there any chicken?", "Is there any water?", "Are there any beans?"],
+      "answer_index": 2
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "In Mexico, what is 'la comida'?",
+      "choices": ["The main meal of the day, eaten from about two to four", "Breakfast", "A light supper", "A snack at a taco stand"],
+      "answer_index": 0,
+      "explanation": "'La comida' means food in general and, in Mexico, the main meal, eaten in the early afternoon. Breakfast is 'el desayuno' and supper is 'la cena'."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which verb do Mexicans use every day for drinking coffee or juice?",
+      "choices": ["querer", "comer", "hablar", "tomar"],
+      "answer_index": 3,
+      "explanation": "'Tomar' means 'to take', and it is the everyday Mexican verb for drinking: 'Tomo café'."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "Yo ___ tacos los domingos.",
+      "answers": ["como"],
+      "hint_source": "I eat tacos on Sundays.",
+      "explanation": "The form for 'yo' ends in '-o' in every group: 'com-' plus '-o'."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "Nosotros ___ en Puebla.",
+      "answers": ["vivimos"],
+      "hint_source": "We live in Puebla.",
+      "explanation": "'Vivir' is an '-ir' verb, and the form for 'nosotros' uses the vowel of the infinitive: 'vivimos'."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "Diego y Daniel ___ refresco.",
+      "answers": ["toman"],
+      "hint_source": "Diego and Daniel drink soft drinks.",
+      "explanation": "Two people take the form for 'ellos': '-ar' verbs keep 'a' and add '-n'."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which pair shows the only present form in which '-er' and '-ir' verbs differ?",
+      "choices": ["comes, vives", "comen, viven", "comemos, vivimos", "como, vivo"],
+      "answer_index": 2,
+      "explanation": "The form for 'nosotros' uses the vowel of the infinitive: '-emos' for '-er' verbs and '-imos' for '-ir' verbs. Every other form is the same in both groups."
+    },
+    {
+      "type": "listening_choice",
+      "audio_target": "Mariana prefiere el jugo.",
+      "choices": ["Mariana prefers coffee.", "Mariana prefers juice.", "Mariana prefers water."],
+      "answer_index": 1
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "Yo ___ un jugo, por favor.",
+      "answers": ["quiero"],
+      "hint_source": "I want a juice, please.",
+      "explanation": "In the form for 'yo' the stem of 'querer' is stressed, so its 'e' becomes 'ie': 'quiero'."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "Sara ___ el café.",
+      "answers": ["prefiere"],
+      "hint_source": "Sara prefers coffee.",
+      "explanation": "The stressed second 'e' of 'preferir' becomes 'ie' in the form for 'ella': 'prefiere'."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "Nosotras ___ agua.",
+      "answers": ["queremos"],
+      "hint_source": "We want water.",
+      "explanation": "In the form for 'nosotras' the stress falls on the ending, que-RE-mos, so the stem keeps its 'e'."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Why does 'queremos' keep the 'e' while 'quiero' has 'ie'?",
+      "choices": ["The forms for 'nosotros' are irregular", "'Ie' appears only before the ending '-o'", "'Queremos' is an infinitive", "In 'queremos' the stress falls on the ending, and only a stressed stem 'e' becomes 'ie'"],
+      "answer_index": 3,
+      "explanation": "QUIE-ro is stressed on the stem, que-RE-mos on the ending. The change happens only in a stressed stem."
+    },
+    {
+      "type": "listening_choice",
+      "audio_target": "¿Me trae la cuenta, por favor?",
+      "choices": ["Could you bring me the check, please?", "Could you bring me some water, please?", "Could you bring me a soft drink, please?"],
+      "answer_index": 0
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which sentence says 'There are three tacos'?",
+      "choices": ["Están tres tacos.", "Hay tres tacos.", "Son los tres tacos.", "Tienen tres tacos."],
+      "answer_index": 1,
+      "explanation": "'Hay' says that something exists, with one form for one thing or many. It is a form of 'haber', not of 'ser' or 'estar'."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "No ___ leche.",
+      "answers": ["hay"],
+      "hint_source": "There is no milk.",
+      "explanation": "'Hay' states what exists, and 'no' goes before it."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How do you say 'another coffee'?",
+      "choices": ["un otro café", "otra café", "otro café", "una otra café"],
+      "answer_index": 2,
+      "explanation": "'Otro' already means 'another', so it never takes 'un', and it agrees with the masculine noun 'café'."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "¿Quieres ___ tortilla?",
+      "answers": ["otra"],
+      "hint_source": "Do you want another tortilla?",
+      "explanation": "'Tortilla' is feminine, so 'otro' takes its feminine form, with no 'una' before it."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "Quiero un poco ___ queso.",
+      "answers": ["de"],
+      "hint_source": "I want a little cheese.",
+      "explanation": "'Un poco de' is 'a little', and 'de' links it to the noun, which takes no article."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Why is it 'el agua' although 'agua' is feminine?",
+      "choices": ["It begins with a stressed 'a' sound, and 'el' avoids two 'a' sounds together", "'Agua' is masculine in the singular", "Every noun ending in '-a' can take 'el'", "'El' is used with all drinks"],
+      "answer_index": 0,
+      "explanation": "A feminine noun that begins with a stressed 'a' sound takes 'el' and 'un' in the singular, but it stays feminine: 'el agua fría', 'las aguas'."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does the server ask with '¿Para aquí o para llevar?'?",
+      "choices": ["Whether you want everything on your tacos", "Whether you will eat there or take the food with you", "Whether you want anything else", "Whether you want the check"],
+      "answer_index": 1,
+      "explanation": "'Para aquí' is 'for here' and 'para llevar', literally 'for to-carry', is 'to go'. 'O' means 'or'."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does '¿Me da un jugo?' say word for word?",
+      "choices": ["I-give a juice?", "to-me you-give a juice?", "you-have a juice?", "I-want a juice?"],
+      "answer_index": 1,
+      "explanation": "'Me' means 'to me', and 'da' is the form of 'dar', 'to give', for 'usted'. The natural translation is 'Can I have a juice?'."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is the most polite way to order a coffee?",
+      "choices": ["Un café.", "Quiero un café.", "Quisiera un café.", "¿Hay café?"],
+      "answer_index": 2,
+      "explanation": "'Quisiera' is a form of 'querer' in the imperfect subjunctive, used to soften a request, like English 'I would like'."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Why is 'taquería' written with an accent on the 'í'?",
+      "choices": ["It is stressed on the third to last syllable", "A stressed 'i' beside 'a' always takes an accent, so the two vowels stay in separate syllables", "It ends in a consonant", "Every word from Nahuatl has an accent"],
+      "answer_index": 1,
+      "explanation": "Without the accent, 'ia' would be a diphthong and the default stress would give ta-QUE-ria. The accent keeps the stressed 'i' in its own syllable: ta-que-RÍ-a, as in 'día'."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "When do Mexicans say '¡Buen provecho!'?",
+      "choices": ["To people who are eating", "When they ask for the bill", "When they leave a shop", "To call the waiter"],
+      "answer_index": 0,
+      "explanation": "It is literally 'good benefit!' and is said to people at their meal, who answer 'Gracias'. 'Buen' is 'bueno' shortened before a masculine singular noun."
+    },
+    {
+      "type": "dictation",
+      "audio_target": "Quiero dos tacos de pollo.",
+      "hint_source": "I want two chicken tacos."
+    },
+    {
+      "type": "dictation",
+      "audio_target": "Preferimos tomar agua.",
+      "hint_source": "We prefer to drink water."
+    },
+    {
+      "type": "order_words",
+      "prompt_source": "Is there more water?",
+      "words": ["¿Hay", "más", "agua?"],
+      "distractors": ["otro"]
+    },
+    {
+      "type": "order_words",
+      "prompt_source": "I want three tacos with everything.",
+      "words": ["Quiero", "tres", "tacos", "con", "todo."],
+      "distractors": ["quiere"]
+    },
+    {
+      "type": "order_words",
+      "prompt_source": "We prefer coffee with milk.",
+      "words": ["Preferimos", "café", "con", "leche."],
+      "distractors": ["Prefieremos"]
+    },
+    {
+      "type": "order_words",
+      "prompt_source": "Can I have a soft drink, please?",
+      "words": ["¿Me", "da", "un", "refresco,", "por", "favor?"],
+      "distractors": ["quiero"]
+    },
+    {
+      "type": "translate_to_target",
+      "prompt_source": "I want water.",
+      "answers": ["Quiero agua.", "Yo quiero agua."],
+      "explanation": "An unspecified amount takes no article, and the 'e' of 'querer' becomes 'ie' in the stressed stem."
+    },
+    {
+      "type": "translate_to_target",
+      "prompt_source": "There are beans and tortillas.",
+      "answers": ["Hay frijoles y tortillas.", "Hay tortillas y frijoles."],
+      "explanation": "'Hay' has one form for one thing or many, and the nouns take no article."
+    },
+    {
+      "type": "translate_to_target",
+      "prompt_source": "We eat chicken.",
+      "answers": ["Comemos pollo.", "Nosotros comemos pollo.", "Nosotras comemos pollo."],
+      "explanation": "The form for 'nosotros' of an '-er' verb ends in '-emos', and the pronoun can be left out."
+    },
+    {
+      "type": "translate_to_target",
+      "prompt_source": "Another soft drink, please.",
+      "answers": ["Otro refresco, por favor.", "Por favor, otro refresco."],
+      "explanation": "'Otro' already means 'another', so no 'un' goes before it."
+    },
+    {
+      "type": "translate_to_target",
+      "prompt_source": "Do you prefer coffee or juice? (to a friend)",
+      "answers": ["¿Prefieres café o jugo?", "¿Tú prefieres café o jugo?", "¿Prefieres el café o el jugo?", "¿Tú prefieres el café o el jugo?"],
+      "explanation": "A friend is 'tú', and the stressed stem of 'preferir' changes to 'ie': 'prefieres'. 'O' means 'or'."
+    }
+  ]
+}

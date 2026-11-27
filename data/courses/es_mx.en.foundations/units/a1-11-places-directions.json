@@ -1,0 +1,604 @@
+{
+  "id": "a1-11-places-directions",
+  "level": "A1",
+  "order": 11,
+  "title": "Places and directions",
+  "objectives": [
+    "I can name places in a Mexican town and say where they are with 'estar' and the expressions of place such as 'cerca de', 'al lado de' and 'enfrente de'.",
+    "I can say where I am going with 'ir a' and the contraction 'al', and ask '¿Adónde vas?'.",
+    "I can stop a stranger politely, ask the way, and understand 'siga derecho', 'dé vuelta a la derecha' and 'camine dos cuadras'.",
+    "I can choose between 'saber' and 'conocer', and put the preposition 'a' before a person who is a direct object.",
+    "I can explain why 'semáforo', 'ahí', 'sé' and 'adónde' carry a written accent and why 'museo' and 'farmacia' do not."
+  ],
+  "vocabulary": [
+    {
+      "target": "ir",
+      "source": "to go",
+      "part_of_speech": "verb",
+      "note": "'Ir' is one of the most irregular verbs in Spanish: its present forms are 'voy', 'vas', 'va', 'vamos' and 'van', with no trace of the infinitive. The place you go to follows the preposition 'a', which joins 'el' to make 'al'.",
+      "example": {"target": "Voy al centro.", "source": "I am going downtown.", "source_literal": "I-go to-the center."}
+    },
+    {
+      "target": "saber",
+      "source": "to know, to know how",
+      "part_of_speech": "verb",
+      "note": "The form for 'yo' is 'sé', with the accent that tells it from the pronoun 'se'. The other present forms are regular: 'sabes', 'sabe', 'sabemos', 'saben'. With an infinitive it means knowing how to do something: 'Sé nadar'.",
+      "example": {"target": "Sé dónde está la farmacia.", "source": "I know where the pharmacy is.", "source_literal": "I-know where is the pharmacy."}
+    },
+    {
+      "target": "conocer",
+      "source": "to know, to be familiar with, to meet",
+      "part_of_speech": "verb",
+      "note": "The form for 'yo' is 'conozco'; the other present forms are regular: 'conoces', 'conoce', 'conocemos', 'conocen'. It means knowing someone or somewhere from experience, and with a person also meeting them for the first time. A person after it takes the preposition 'a': 'Conozco a Diego'.",
+      "example": {"target": "No conozco Puebla.", "source": "I do not know Puebla.", "source_literal": "Not I-know Puebla."}
+    },
+    {
+      "target": "el centro",
+      "source": "downtown, center",
+      "part_of_speech": "noun",
+      "note": "'El centro' of a Mexican town is its old downtown, around the main square, where the market, the main church and the government offices usually are.",
+      "example": {"target": "El museo está en el centro.", "source": "The museum is downtown.", "source_literal": "The museum is in the center."}
+    },
+    {
+      "target": "la plaza",
+      "source": "square, plaza",
+      "part_of_speech": "noun",
+      "note": "The 'z' is [s]: PLA-sa. In Mexico City and many other towns the main square is called 'el zócalo'; the culture note tells why.",
+      "example": {"target": "Hay música en la plaza.", "source": "There is music in the square.", "source_literal": "There-is music in the square."}
+    },
+    {
+      "target": "el mercado",
+      "source": "market",
+      "part_of_speech": "noun",
+      "note": "In Mexico 'el mercado' is usually a covered market with permanent stalls of fruit, meat, flowers and household goods, and small food stands inside.",
+      "example": {"target": "El mercado está cerca de aquí.", "source": "The market is near here.", "source_literal": "The market is near of here."}
+    },
+    {
+      "target": "la farmacia",
+      "source": "pharmacy",
+      "part_of_speech": "noun",
+      "note": "'Farmacia' is said far-MA-cia: the 'ia' is a diphthong, one syllable, so the word ends in a vowel and is stressed on the second to last syllable by default, with no accent. The 'c' before 'i' is [s].",
+      "example": {"target": "¿Hay una farmacia cerca?", "source": "Is there a pharmacy nearby?", "source_literal": "There-is a pharmacy near?"}
+    },
+    {
+      "target": "el museo",
+      "source": "museum",
+      "part_of_speech": "noun",
+      "note": "'Museo' is said mu-SE-o: 'e' and 'o' are both strong vowels, so they stay in separate syllables, and the stress falls by default on the second to last.",
+      "example": {"target": "El museo está al lado del mercado.", "source": "The museum is next to the market.", "source_literal": "The museum is at-the side of-the market."}
+    },
+    {
+      "target": "el carro",
+      "source": "car",
+      "part_of_speech": "noun",
+      "note": "'El carro' is the usual word for a car in Mexico. Its 'rr' is a trill, several quick taps of the tongue, as in 'perro'.",
+      "example": {"target": "Mi carro está en la calle.", "source": "My car is on the street.", "source_literal": "My car is in the street."}
+    },
+    {
+      "target": "la calle",
+      "source": "street",
+      "part_of_speech": "noun",
+      "note": "The 'll' is the sound of the 'y' in 'yes': CA-lle. In a name the word comes first and is written in lowercase: 'calle Hidalgo'.",
+      "example": {"target": "La farmacia está en la calle Hidalgo.", "source": "The pharmacy is on Hidalgo Street.", "source_literal": "The pharmacy is in the street Hidalgo."}
+    },
+    {
+      "target": "la cuadra",
+      "source": "block",
+      "part_of_speech": "noun",
+      "note": "'La cuadra' is the stretch of street from one corner to the next. Distances in town are counted in blocks, with the preposition 'a': 'a dos cuadras', two blocks away.",
+      "example": {"target": "El mercado está a dos cuadras.", "source": "The market is two blocks away.", "source_literal": "The market is at two blocks."}
+    },
+    {
+      "target": "la esquina",
+      "source": "corner",
+      "part_of_speech": "noun",
+      "note": "The 'qu' before 'i' is [k] with a silent 'u': es-QUI-na. It is the outside corner where two streets meet; 'en la esquina' means 'on the corner'.",
+      "example": {"target": "Hay un café en la esquina.", "source": "There is a café on the corner.", "source_literal": "There-is a café in the corner."}
+    },
+    {
+      "target": "a la derecha",
+      "source": "to the right, on the right",
+      "source_literal": "at the right",
+      "part_of_speech": "phrase",
+      "note": "'La derecha' is the right-hand side, a feminine noun. With 'a la' it says where something is or which way to turn. Do not confuse it with 'derecho', straight ahead.",
+      "example": {"target": "La farmacia está a la derecha.", "source": "The pharmacy is on the right.", "source_literal": "The pharmacy is at the right."}
+    },
+    {
+      "target": "a la izquierda",
+      "source": "to the left, on the left",
+      "source_literal": "at the left",
+      "part_of_speech": "phrase",
+      "note": "'Izquierda' is said iz-QUIER-da: the 'z' is [s], the 'qu' is [k] with a silent 'u', and 'ie' is one syllable.",
+      "example": {"target": "Dé vuelta a la izquierda en la esquina.", "source": "Turn left at the corner.", "source_literal": "Give turn to the left in the corner."}
+    },
+    {
+      "target": "derecho",
+      "source": "straight ahead",
+      "part_of_speech": "adverb",
+      "note": "Used for direction, it is an adverb and never changes its ending. It is a different word from 'la derecha', the right.",
+      "example": {"target": "Siga derecho dos cuadras.", "source": "Go straight ahead for two blocks.", "source_literal": "Continue straight two blocks."}
+    },
+    {
+      "target": "cerca",
+      "source": "near, close by",
+      "part_of_speech": "adverb",
+      "note": "Before a noun or 'aquí' it takes 'de': 'cerca de la plaza', near the square. 'Aquí cerca' means 'near here'.",
+      "example": {"target": "La plaza está muy cerca.", "source": "The square is very close."}
+    },
+    {
+      "target": "lejos",
+      "source": "far, far away",
+      "part_of_speech": "adverb",
+      "note": "Before a noun or 'aquí' it takes 'de': 'lejos del centro', far from downtown.",
+      "example": {"target": "Mi casa está lejos del centro.", "source": "My house is far from downtown.", "source_literal": "My house is far of-the center."}
+    },
+    {
+      "target": "el semáforo",
+      "source": "traffic light",
+      "part_of_speech": "noun",
+      "note": "se-MÁ-fo-ro is stressed on the third syllable from the end, and every word stressed there, called 'esdrújula', carries a written accent. Directions in Mexico often use traffic lights as landmarks.",
+      "example": {"target": "En el semáforo, dé vuelta a la derecha.", "source": "At the traffic light, turn right.", "source_literal": "In the traffic-light, give turn to the right."}
+    },
+    {
+      "target": "aquí",
+      "source": "here",
+      "part_of_speech": "adverb",
+      "note": "a-QUÍ is stressed on the last syllable and ends in a vowel, so it breaks the default and carries an accent; the 'qu' is [k].",
+      "example": {"target": "Estoy aquí, en la esquina.", "source": "I am here, on the corner.", "source_literal": "I-am here, in the corner."}
+    },
+    {
+      "target": "allá",
+      "source": "there, over there",
+      "part_of_speech": "adverb",
+      "note": "It points to a place away from both the speaker and the listener, and it is very common in Mexico. a-LLÁ is stressed on the last syllable and ends in a vowel, so it breaks the default and carries an accent; the 'll' is the 'y' of 'yes'.",
+      "example": {"target": "Mi carro está allá.", "source": "My car is over there."}
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d1",
+      "title": "The way to the museum",
+      "context": "Sara is visiting Mariana in Mexico City. Downtown, outside a market, she meets don Ernesto, Daniel's landlord, and asks him the way to a museum. She uses 'usted' with him and with a young man in the street; don Ernesto uses 'tú' with her.",
+      "lines": [
+        {"speaker": "Sara", "gender": "f", "target": "Buenos días, don Ernesto. Disculpe, ¿sabe dónde está el Museo del Templo Mayor?", "source": "Good morning, don Ernesto. Excuse me, do you know where the Templo Mayor Museum is?", "source_literal": "Good days, don Ernesto. Excuse, you-know where is the Museum of-the Templo Mayor?"},
+        {"speaker": "Ernesto", "gender": "m", "target": "Hola, Sara. Conozco el centro, pero no muy bien. No sé dónde está el museo.", "source": "Hi, Sara. I know downtown, but not very well. I do not know where the museum is.", "source_literal": "Hello, Sara. I-know the center, but not very well. Not I-know where is the museum."},
+        {"speaker": "Sara", "gender": "f", "target": "Disculpe, joven. ¿Me puede decir dónde está el Museo del Templo Mayor?", "source": "Excuse me, young man. Can you tell me where the Templo Mayor Museum is?", "source_literal": "Excuse, young-man. To-me you-can tell where is the Museum of-the Templo Mayor?"},
+        {"speaker": "Luis", "gender": "m", "target": "Sí, señorita. No está lejos. Siga derecho dos cuadras.", "source": "Yes, miss. It is not far. Go straight ahead for two blocks.", "source_literal": "Yes, miss. Not it-is far. Continue straight two blocks."},
+        {"speaker": "Sara", "gender": "f", "target": "¿Dos cuadras derecho?", "source": "Two blocks straight ahead?"},
+        {"speaker": "Luis", "gender": "m", "target": "Sí. En el semáforo, dé vuelta a la izquierda. Camine una cuadra y cruce la calle.", "source": "Yes. At the traffic light, turn left. Walk one block and cross the street.", "source_literal": "Yes. In the traffic-light, give turn to the left. Walk one block and cross the street."},
+        {"speaker": "Ernesto", "gender": "m", "target": "¿Y ahí está el museo?", "source": "And the museum is there?", "source_literal": "And there is the museum?"},
+        {"speaker": "Luis", "gender": "m", "target": "Sí, señor. Está a la derecha, al lado del Zócalo.", "source": "Yes, sir. It is on the right, next to the main square.", "source_literal": "Yes, sir. It-is at the right, at-the side of-the Zócalo."},
+        {"speaker": "Sara", "gender": "f", "target": "Gracias, joven.", "source": "Thank you, young man."},
+        {"speaker": "Luis", "gender": "m", "target": "De nada.", "source": "You are welcome.", "source_literal": "Of nothing."},
+        {"speaker": "Ernesto", "gender": "m", "target": "Yo también voy al museo, Sara. ¡Vamos!", "source": "I am going to the museum too, Sara. Let's go!", "source_literal": "I also go to-the museum, Sara. We-go!"}
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Sunday in the plaza",
+      "context": "On Sunday morning Diego and Mariana meet by chance in a plaza in Coyoacán, near Mariana's apartment. Daniel is waiting for Diego in the car.",
+      "lines": [
+        {"speaker": "Diego", "gender": "m", "target": "¡Mariana! ¡Hola!", "source": "Mariana! Hi!"},
+        {"speaker": "Mariana", "gender": "f", "target": "¡Diego! ¿Qué haces aquí? ¿Adónde vas?", "source": "Diego! What are you doing here? Where are you going?", "source_literal": "Diego! What you-do here? To-where you-go?"},
+        {"speaker": "Diego", "gender": "m", "target": "Voy al mercado con Daniel. Él está allá, en el carro.", "source": "I am going to the market with Daniel. He is over there, in the car.", "source_literal": "I-go to-the market with Daniel. He is over-there, in the car."},
+        {"speaker": "Mariana", "gender": "f", "target": "¿Dónde? No veo a Daniel.", "source": "Where? I do not see Daniel.", "source_literal": "Where? Not I-see to Daniel."},
+        {"speaker": "Diego", "gender": "m", "target": "Allá, enfrente del banco, al lado del semáforo.", "source": "Over there, across from the bank, next to the traffic light.", "source_literal": "Over-there, in-front of-the bank, at-the side of-the traffic-light."},
+        {"speaker": "Mariana", "gender": "f", "target": "¡Sí! Ahí está.", "source": "Yes! There he is.", "source_literal": "Yes! There he-is."},
+        {"speaker": "Diego", "gender": "m", "target": "Mariana, ¿sabes dónde está el mercado? No conozco bien Coyoacán.", "source": "Mariana, do you know where the market is? I do not know Coyoacán well.", "source_literal": "Mariana, you-know where is the market? Not I-know well Coyoacán."},
+        {"speaker": "Mariana", "gender": "f", "target": "Sí, está cerca, a tres cuadras de aquí, detrás del museo.", "source": "Yes, it is close, three blocks from here, behind the museum.", "source_literal": "Yes, it-is near, at three blocks of here, behind of-the museum."},
+        {"speaker": "Diego", "gender": "m", "target": "¿Y tú? ¿Adónde vas?", "source": "And you? Where are you going?", "source_literal": "And you? To-where you-go?"},
+        {"speaker": "Mariana", "gender": "f", "target": "Voy a la farmacia. Está aquí, entre el banco y el café.", "source": "I am going to the pharmacy. It is here, between the bank and the café.", "source_literal": "I-go to the pharmacy. It-is here, between the bank and the café."},
+        {"speaker": "Diego", "gender": "m", "target": "Daniel y yo queremos comer tacos en el mercado. ¿Vamos?", "source": "Daniel and I want to eat tacos at the market. Shall we go?", "source_literal": "Daniel and I want to-eat tacos in the market. We-go?"},
+        {"speaker": "Mariana", "gender": "f", "target": "¡Sí! Me encantan los tacos. ¡Vamos!", "source": "Yes! I love tacos. Let's go!", "source_literal": "Yes! To-me delight the tacos. We-go!"}
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Do you know Guadalajara?",
+      "context": "Daniel is visiting Guadalajara. On Sunday morning he is having a coffee downtown with Javier, Valeria's colleague at the language school.",
+      "lines": [
+        {"speaker": "Javier", "gender": "m", "target": "Daniel, ¿conoces Guadalajara?", "source": "Daniel, do you know Guadalajara?", "source_literal": "Daniel, you-know Guadalajara?"},
+        {"speaker": "Daniel", "gender": "m", "target": "Un poco. Conozco el centro, pero no conozco los mercados.", "source": "A little. I know downtown, but I do not know the markets.", "source_literal": "A little. I-know the center, but not I-know the markets."},
+        {"speaker": "Javier", "gender": "m", "target": "¿No conoces el Mercado San Juan de Dios? ¡Está aquí cerca, a cinco cuadras!", "source": "You do not know the San Juan de Dios Market? It is near here, five blocks away!", "source_literal": "Not you-know the Market Saint John of God? It-is here near, at five blocks!"},
+        {"speaker": "Daniel", "gender": "m", "target": "No. ¿Qué hay en el mercado?", "source": "No. What is there at the market?", "source_literal": "No. What there-is in the market?"},
+        {"speaker": "Javier", "gender": "m", "target": "Hay tortillas, frijoles, chiles, jugos y también celulares.", "source": "There are tortillas, beans, chilies, juices and also cell phones.", "source_literal": "There-are tortillas, beans, chilies, juices and also cell-phones."},
+        {"speaker": "Daniel", "gender": "m", "target": "¿Celulares? ¡Vamos!", "source": "Cell phones? Let's go!", "source_literal": "Cell-phones? We-go!"},
+        {"speaker": "Javier", "gender": "m", "target": "Vamos con Valeria. ¿Conoces a Valeria? Ella conoce muy bien el mercado.", "source": "Let's go with Valeria. Do you know Valeria? She knows the market very well.", "source_literal": "We-go with Valeria. You-know to Valeria? She knows very well the market."},
+        {"speaker": "Daniel", "gender": "m", "target": "Sí, conozco a Valeria. Es amiga de Sara.", "source": "Yes, I know Valeria. She is a friend of Sara's.", "source_literal": "Yes, I-know to Valeria. She-is friend of Sara."},
+        {"speaker": "Javier", "gender": "m", "target": "Valeria sabe dónde hay unos tacos muy buenos.", "source": "Valeria knows where there are some very good tacos.", "source_literal": "Valeria knows where there-are some tacos very good."},
+        {"speaker": "Daniel", "gender": "m", "target": "¿Y sabes dónde está Valeria hoy?", "source": "And do you know where Valeria is today?", "source_literal": "And you-know where is Valeria today?"},
+        {"speaker": "Javier", "gender": "m", "target": "Sí, está en la plaza, enfrente del museo. Los domingos hay música ahí.", "source": "Yes, she is in the square, across from the museum. On Sundays there is music there.", "source_literal": "Yes, she-is in the square, in-front of-the museum. The Sundays there-is music there."},
+        {"speaker": "Daniel", "gender": "m", "target": "¿Música? ¡Me encanta la música!", "source": "Music? I love music!", "source_literal": "Music? To-me delights the music!"},
+        {"speaker": "Javier", "gender": "m", "target": "¿Y sabes bailar?", "source": "And do you know how to dance?", "source_literal": "And you-know to-dance?"},
+        {"speaker": "Daniel", "gender": "m", "target": "No, no sé bailar. ¡Pero sé escuchar!", "source": "No, I cannot dance. But I know how to listen!", "source_literal": "No, not I-know to-dance. But I-know to-listen!"}
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Spelling and sound: the words of this unit",
+      "explanation": "Every word in this unit can be read and spelled with the rules of the first two units. Three steps decide each written accent:\n\n- Divide the word into syllables: one vowel or diphthong per syllable, and two strong vowels ('a', 'e', 'o') side by side always in separate syllables.\n- Find the default stress: a word ending in a vowel, 'n' or 's' is stressed on the second to last syllable, and a word ending in any other consonant on the last.\n- Compare with the real stress: a word that breaks the default carries a written accent on its stressed vowel.\n\nThese words break the default:\n\n- 'Semáforo' and 'zócalo' are stressed on the third syllable from the end. Every such word, called 'esdrújula', carries a written accent, because no ending predicts that stress.\n- 'Aquí', 'allí' and 'allá' are agudas, stressed on the last syllable, and they end in a vowel, so they break the default and are marked.\n- 'Detrás' is de-TRÁS, stressed on the last syllable but ending in 's', so it too breaks the default and is marked.\n- 'Coyoacán' is co-yo-a-CÁN: 'o' and 'a' are both strong, so they make two syllables, and the word is an aguda ending in 'n', so it is marked.\n- 'Juárez' is JUÁ-rez: 'ua' is a diphthong, one syllable, and the word is stressed on the second to last syllable but ends in 'z', so it is marked.\n- 'Ahí' is a-HÍ, two syllables. The 'h' is silent, so the 'a' and the 'i' stand side by side, and without the accent they would form the diphthong 'ai', one syllable, as in 'hay'. A stressed 'i' beside 'a', 'e' or 'o' takes the hiatus accent, which keeps the two vowels in separate syllables. In quick speech many Mexicans say 'ahí' almost as one syllable, but the written form always keeps the accent.\n\nIn these words the accent does not mark a stress the default would miss:\n\n- 'Sé', the form of 'saber' for 'yo', is one syllable. One-syllable words take no accent, except the diacritic accent that tells two words apart: 'sé' (I know) and 'se', the pronoun of 'se llama'.\n- 'Dé', in 'dé vuelta', is a form of 'dar', to give, a verb taught later. Its diacritic accent tells it from 'de', of.\n- 'Adónde' is 'a' plus 'dónde' written as one word. It is a-DÓN-de, which the default already predicts, so its accent is the accent of a question word, as on 'dónde', 'qué' and 'cómo'. The Academy also accepts 'a dónde' in two words.\n\nThese words need no accent, because the default gives their stress:\n\n- 'Museo' is mu-SE-o: 'e' and 'o' are both strong, so they make two syllables.\n- 'Farmacia' is far-MA-cia and 'izquierda' is iz-QUIER-da: 'ia' and 'ie' are diphthongs, one syllable each.\n- 'Voy', 'vas', 'va' and 'van' have one syllable each, and 'vamos' is VA-mos.\n- 'Tenochtitlan', the name of the Aztec city in the culture note, comes from Nahuatl. Its 'tl' starts one syllable together, as in 'Tlaxcala': te-noch-TI-tlan, stressed by default on the second to last syllable.\n\nThe letters follow the rules of the first unit:\n\n- 'c' before 'e' or 'i' is [s] ('conocer', 'farmacia'), and 'z' is always [s] ('plaza', 'izquierda', 'zócalo').\n- In 'conozco', co-NOZ-co, the 'z' keeps the [s] of 'conocer', and the 'c' before 'o' adds a [k], so the middle of the word sounds [sk].\n- 'Cruce' comes from 'cruzar', to cross. Its 'z' is written 'c' before 'e', as in 'lápiz' and 'lápices', and the sound stays [s].\n- 'qu' before 'e' or 'i' is [k] with a silent 'u' ('aquí', 'esquina', 'izquierda').\n- 'll' is [ʝ], close to the 'y' of 'yes' ('calle', 'allá').\n- 'rr' is a trill, so 'carro' differs from a word with one 'r' as 'perro' differs from 'pero'.\n\nIn the table, capitals show the stressed syllable, and 'Default' shows where the default rule alone would put the stress.",
+      "table": {
+        "headers": ["Word", "Syllables", "Default", "Why"],
+        "rows": [
+          ["semáforo", "se-MÁ-fo-ro", "se-ma-FO-ro", "esdrújula: always marked"],
+          ["zócalo", "ZÓ-ca-lo", "zo-CA-lo", "esdrújula: always marked"],
+          ["aquí", "a-QUÍ", "A-qui", "aguda ending in a vowel: marked"],
+          ["allá", "a-LLÁ", "A-lla", "aguda ending in a vowel: marked"],
+          ["detrás", "de-TRÁS", "DE-tras", "aguda ending in 's': marked"],
+          ["Coyoacán", "co-yo-a-CÁN", "co-yo-A-can", "aguda ending in 'n': marked"],
+          ["Juárez", "JUÁ-rez", "jua-REZ", "grave ending in 'z': marked"],
+          ["ahí", "a-HÍ", "AI, one syllable", "stressed 'i' beside 'a': hiatus accent"],
+          ["sé", "SÉ", "SE", "one syllable: tells it from 'se'"],
+          ["dé", "DÉ", "DE", "one syllable: tells it from 'de'"],
+          ["adónde", "a-DÓN-de", "a-DON-de", "question word"],
+          ["museo", "mu-SE-o", "mu-SE-o", "default: no accent"],
+          ["izquierda", "iz-QUIER-da", "iz-QUIER-da", "default: no accent"],
+          ["conozco", "co-NOZ-co", "co-NOZ-co", "default: no accent"]
+        ]
+      },
+      "examples": [
+        {"target": "El semáforo está en la esquina.", "source": "The traffic light is on the corner.", "source_literal": "The traffic-light is in the corner."},
+        {"target": "La farmacia está ahí.", "source": "The pharmacy is there."},
+        {"target": "Sé dónde está el museo.", "source": "I know where the museum is.", "source_literal": "I-know where is the museum."},
+        {"target": "¿Adónde va usted?", "source": "Where are you going?", "source_literal": "To-where go you?"},
+        {"target": "Conozco el zócalo.", "source": "I know the main square."}
+      ]
+    },
+    {
+      "title": "Ir in the present: where you are going",
+      "explanation": "'Ir', to go, is one of the most irregular verbs in Spanish: its present forms 'voy', 'vas', 'va', 'vamos' and 'van' share nothing with the infinitive. Their endings still follow the regular present: 'vas' ends in '-s' for 'tú', 'vamos' in '-mos' for 'nosotros' and 'van' in '-n' for 'ustedes', 'ellos' and 'ellas', as 'hablas', 'hablamos' and 'hablan' do. Only 'voy' has an ending of its own, '-oy', the same as in 'soy' and 'estoy'.\n\nThe place you are going to follows the preposition 'a', to. What follows 'a' decides its form:\n\n- Before 'el', the two words must join as 'al': 'Voy al mercado', never 'a el mercado'.\n- Before 'la', 'los' and 'las', nothing changes: 'Voy a la plaza'.\n- Before a city name without an article, 'a' stands alone: 'Voy a Puebla'.\n\nEnglish uses 'to' for the place you are heading to and 'at' or 'in' for the place where you are. Spanish pairs a verb with a preposition in the same way:\n\n- 'ir a' for the place you are going to: 'Voy al centro', I am going downtown.\n- 'estar en' for the place where you are: 'Estoy en el centro', I am downtown.\n\nTo ask where someone is going, Spanish puts the preposition 'a' in front of the question word: '¿Adónde vas?', literally 'to-where you-go?'. The question '¿Dónde estás?' asks where someone is.\n\n'Vamos' is the ordinary form for 'nosotros', 'we go', and it is also the Spanish for 'let's go'. The situation shows which meaning is meant:\n\n- '¡Vamos!', alone with exclamation marks: 'let's go!'\n- '¡Vamos al mercado!', with a place: 'let's go to the market!'\n- '¿Vamos?', as a question: 'shall we go?'\n\nThe Spanish present also covers English 'am going' and 'are going': 'Voy al mercado' means both 'I go to the market' and 'I am going to the market'.",
+      "table": {
+        "headers": ["Pronoun", "ir", "Example"],
+        "rows": [
+          ["yo", "voy", "Voy al centro."],
+          ["tú", "vas", "¿Adónde vas?"],
+          ["usted, él, ella", "va", "Ella va a la farmacia."],
+          ["nosotros, nosotras", "vamos", "Vamos al mercado."],
+          ["ustedes, ellos, ellas", "van", "Ellos van a Puebla."]
+        ]
+      },
+      "examples": [
+        {"target": "Mariana va a la plaza.", "source": "Mariana is going to the square.", "source_literal": "Mariana goes to the square."},
+        {"target": "¿Adónde van ustedes?", "source": "Where are you going?", "source_literal": "To-where go you?"},
+        {"target": "Diego y Daniel van al museo.", "source": "Diego and Daniel are going to the museum.", "source_literal": "Diego and Daniel go to-the museum."},
+        {"target": "Estoy en el mercado.", "source": "I am at the market.", "source_literal": "I-am in the market."},
+        {"target": "¡Vamos a la playa!", "source": "Let's go to the beach!", "source_literal": "We-go to the beach!"}
+      ]
+    },
+    {
+      "title": "Estar for location and the expressions of place",
+      "explanation": "Spanish says where a person or a thing is with 'estar', not with 'ser': 'El museo está en el centro'. A museum does not move, but Spanish still treats its place as a location, and location takes 'estar'. The place where an event happens is the exception: an event takes 'ser', as in 'La clase es en el museo', the class is at the museum. A later unit returns to this.\n\nThe question is '¿Dónde está...?', and the answer often uses one of the expressions in the table. Most of them are built from a word for a position followed by the preposition 'de', of:\n\n- 'cerca', 'lejos', 'detrás' and 'enfrente' are adverbs, words that tell where, and with 'de' they work like one English preposition: 'cerca de', near; 'detrás de', behind.\n- 'al lado de' contains the noun 'el lado', side: 'at the side of', next to. The examples often use it with the noun 'el banco', the bank: 'al lado del banco', next to the bank.\n- 'entre', between, is a single preposition and takes no 'de': 'entre el banco y el café', between the bank and the café.\n\nThe word 'de' is needed only when the point of reference follows: a noun, or a word such as 'aquí' ('lejos de aquí', far from here). Without one, the adverb stands alone:\n\n- 'La farmacia está cerca.' The pharmacy is near.\n- 'La farmacia está cerca de la plaza.' The pharmacy is near the square.\n\nBecause most of these expressions end in 'de', the contraction 'del' appears constantly: 'de' plus 'el' must become 'del', just as 'a' plus 'el' becomes 'al'. 'Al lado del banco', next to the bank, contains both. Before 'la', 'los' and 'las' there is no contraction: 'al lado de la farmacia'.\n\nTwo expressions need a closer look. 'Enfrente de' means 'facing': in Mexico it usually describes the place across the street, and it can also mean 'in front of'. In 'a dos cuadras de aquí', two blocks from here, the word 'a' gives the distance and the word 'de' the starting point.",
+      "table": {
+        "headers": ["Expression", "Literal", "Natural", "Use"],
+        "rows": [
+          ["cerca de", "near of", "near", "a short distance"],
+          ["lejos de", "far of", "far from", "a long distance"],
+          ["al lado de", "at-the side of", "next to", "right beside"],
+          ["enfrente de", "in-front of", "across from", "facing, often across a street"],
+          ["detrás de", "behind of", "behind", "at the back"],
+          ["entre", "between", "between", "with one thing on each side"],
+          ["en la esquina de", "in the corner of", "on the corner of", "where two streets meet"],
+          ["a dos cuadras de", "at two blocks of", "two blocks from", "a distance in blocks"]
+        ]
+      },
+      "examples": [
+        {"target": "La farmacia está al lado del banco.", "source": "The pharmacy is next to the bank.", "source_literal": "The pharmacy is at-the side of-the bank."},
+        {"target": "El mercado está detrás del museo.", "source": "The market is behind the museum.", "source_literal": "The market is behind of-the museum."},
+        {"target": "El café está entre la farmacia y el banco.", "source": "The café is between the pharmacy and the bank."},
+        {"target": "Mi carro está enfrente de la plaza.", "source": "My car is across from the square.", "source_literal": "My car is in-front of the square."},
+        {"target": "El museo está en la esquina de Hidalgo y Juárez.", "source": "The museum is on the corner of Hidalgo and Juárez.", "source_literal": "The museum is in the corner of Hidalgo and Juárez."},
+        {"target": "¿Está lejos de aquí?", "source": "Is it far from here?", "source_literal": "It-is far of here?"}
+      ]
+    },
+    {
+      "title": "Aquí, ahí, allá and allí: here and there",
+      "explanation": "English has two words, 'here' and 'there'. Spanish divides 'there' by distance:\n\n- 'aquí': here, where the speaker is.\n- 'ahí': there, near the listener or not far off.\n- 'allá': over there, away from both the speaker and the listener.\n- 'allí': there, away from both; it means much the same as 'allá'.\n\nIn Mexico 'ahí' and 'allá' are the everyday words. 'Ahí' covers most of what English means by 'there', and 'allá' adds a sense of distance. 'Allí' is understood everywhere and is common in writing, but Mexicans say 'ahí' or 'allá' far more often.\n\nThese words are adverbs: they never change for gender or number, and they take no article. They often follow 'estar' ('Daniel está allá'). 'Aquí cerca' means 'near here'. When you spot someone or something you were looking for, '¡Ahí está!' means 'there he is!', 'there she is!' or 'there it is!', because the form 'está' carries the subject.\n\nRemember the accents: 'aquí', 'allí' and 'allá' are agudas ending in a vowel, and 'ahí' has the hiatus accent.",
+      "table": {
+        "headers": ["Word", "Meaning", "Example"],
+        "rows": [
+          ["aquí", "here, by the speaker", "Estoy aquí."],
+          ["ahí", "there, by the listener or not far", "La llave está ahí."],
+          ["allá", "over there, away from both", "El mercado está allá."],
+          ["allí", "there, away from both", "El museo está allí."]
+        ]
+      },
+      "examples": [
+        {"target": "Mariana está aquí.", "source": "Mariana is here."},
+        {"target": "¡Ahí está el taxi!", "source": "There is the taxi!"},
+        {"target": "Diego está allá, en la esquina.", "source": "Diego is over there, on the corner.", "source_literal": "Diego is over-there, in the corner."},
+        {"target": "Hay una farmacia aquí cerca.", "source": "There is a pharmacy near here.", "source_literal": "There-is a pharmacy here near."},
+        {"target": "Mi casa está allí.", "source": "My house is there."}
+      ]
+    },
+    {
+      "title": "Saber and conocer: two verbs for to know",
+      "explanation": "English 'know' covers two kinds of knowledge, and Spanish has a verb for each.\n\n'Saber' is knowing information: a fact, an answer, where or when something is. It is followed by 'que' (that) and a sentence, by a question word, or by nothing:\n\n- 'Sé que Daniel es de Estados Unidos.' I know that Daniel is from the United States.\n- '¿Sabes dónde está el museo?' Do you know where the museum is?\n- 'No sé.' I do not know.\n\n'Saber' followed by an infinitive is knowing how to do something, a skill you have learned: 'Sé nadar', I know how to swim. English often says 'can' here ('I can swim'), but Spanish uses 'saber' for the skill and keeps 'poder' for being able at a given moment: 'Hoy no puedo nadar', today I cannot swim.\n\n'Conocer' is knowing from experience: being familiar with a place, a person or a thing because you have been there or have met them. It is followed by a noun:\n\n- 'Conozco Puebla.' I know Puebla; I have been there.\n- 'Conozco a doña Lupe.' I know doña Lupe.\n\nWith a person, 'conocer' also means meeting someone for the first time: 'Quiero conocer a tu familia', I want to meet your family.\n\nA quick test: when 'know' is followed by 'that', a question word or 'how to', use 'saber'; when it is followed by the name of a place or a person, use 'conocer'.\n\nBoth verbs are regular in the present except in the form for 'yo':\n\n- 'saber' gives 'sé', with the diacritic accent that tells it from the pronoun 'se'.\n- 'conocer' gives 'conozco': the [s] sound of 'conocer' stays, now written 'z', and a [k] sound, written 'c', comes before the ending '-o'.",
+      "table": {
+        "headers": ["Pronoun", "saber", "conocer"],
+        "rows": [
+          ["yo", "sé", "conozco"],
+          ["tú", "sabes", "conoces"],
+          ["usted, él, ella", "sabe", "conoce"],
+          ["nosotros, nosotras", "sabemos", "conocemos"],
+          ["ustedes, ellos, ellas", "saben", "conocen"]
+        ]
+      },
+      "examples": [
+        {"target": "¿Sabe usted dónde hay un mercado?", "source": "Do you know where there is a market?", "source_literal": "Know you where there-is a market?"},
+        {"target": "Sé nadar.", "source": "I can swim.", "source_literal": "I-know to-swim."},
+        {"target": "No conozco Guadalajara.", "source": "I do not know Guadalajara.", "source_literal": "Not I-know Guadalajara."},
+        {"target": "Mariana conoce bien el centro.", "source": "Mariana knows downtown well.", "source_literal": "Mariana knows well the center."},
+        {"target": "Sabemos que el museo está cerca.", "source": "We know that the museum is near.", "source_literal": "We-know that the museum is near."},
+        {"target": "¿Conocen ustedes a mi hermana?", "source": "Do you know my sister?", "source_literal": "Know you to my sister?"}
+      ]
+    },
+    {
+      "title": "The preposition a before a person",
+      "explanation": "The direct object of a verb is the person or thing the verb acts on directly, with no preposition in English: in 'I know the museum' and 'I know Diego', 'the museum' and 'Diego' are direct objects. English puts nothing before either one. Spanish puts the preposition 'a' before a direct object that is a specific person:\n\n- 'Conozco el museo.' I know the museum.\n- 'Conozco a Diego.' I know Diego.\n\nThis is the same preposition 'a' as in 'Voy a la plaza', and the word-for-word rendering keeps it as 'to': 'I-know to Diego'. English has no word for it here, because its only job is to mark the person as the one the verb acts on. It is not an article.\n\nAt this level, the rules are these:\n\n- It goes before every specific person who is a direct object, with any verb: 'No veo a Daniel', I do not see Daniel.\n- Before 'el', it joins the article as 'al': 'Conozco al maestro'.\n- It does not go before a place or a thing: 'Conozco Puebla', 'Veo el carro'.\n- In a question about a person, it goes before 'quién': '¿A quién conoces?', whom do you know?\n- After 'tener' it is usually left out: 'Tengo dos hermanas'.",
+      "examples": [
+        {"target": "Conozco a Diego.", "source": "I know Diego.", "source_literal": "I-know to Diego."},
+        {"target": "No veo a Mariana.", "source": "I do not see Mariana.", "source_literal": "Not I-see to Mariana."},
+        {"target": "¿Conoces al doctor?", "source": "Do you know the doctor?", "source_literal": "You-know to-the doctor?"},
+        {"target": "Conozco el mercado.", "source": "I know the market."},
+        {"target": "¿A quién conoces en Puebla?", "source": "Whom do you know in Puebla?", "source_literal": "To whom you-know in Puebla?"}
+      ]
+    },
+    {
+      "title": "Asking for and giving directions: fixed phrases",
+      "explanation": "The way is usually asked of a stranger, whom Mexicans address as 'usted', so the direction phrases below use the forms for 'usted'. 'Disculpe' and the four verbs of the directions below are in the form Spanish uses to tell someone addressed as 'usted' to do something. A later unit explains how these forms are built; for now, learn each phrase whole, as you learned '¿mande?'.\n\nThree phrases stop someone and ask the way:\n\n- 'Disculpe', excuse me, from 'disculpar', to excuse: the polite way to approach a stranger in the street. 'Perdón' also works.\n- '¿Me puede decir...?', can you tell me...?: 'me' means 'to me', 'puede' is the form of 'poder' for 'usted', and 'decir' means 'to tell'. The question follows, and its question word keeps the accent: '¿Me puede decir dónde está el mercado?'.\n- '¿Sabe dónde está...?', do you know where... is?, with 'saber'.\n\nThe directions themselves use four verbs in this form:\n\n- 'siga', from 'seguir', to continue: 'siga derecho', go straight ahead.\n- 'dé vuelta', from 'dar', to give, and the noun 'la vuelta', a turn: literally 'give turn'.\n- 'camine', from 'caminar', to walk: 'camine dos cuadras', walk two blocks.\n- 'cruce', from 'cruzar', to cross: 'cruce la calle', cross the street.\n\nTwo words look alike and mean different things. 'Derecho' means 'straight ahead', and 'la derecha' is the right-hand side. 'Siga derecho' sends you straight on, and 'dé vuelta a la derecha' turns you to the right. 'A la derecha' and 'a la izquierda' also say where something is: 'El banco está a la derecha', the bank is on the right.\n\nDistances are counted in blocks, 'cuadras', far more often than in meters: 'camine dos cuadras', 'está a tres cuadras'. Directions also lean on landmarks: 'en el semáforo', at the traffic light; 'en la esquina', at the corner.\n\nThese phrases are for anyone you address as 'usted'. With a friend, Spanish uses the forms for 'tú', which a later unit teaches; until then, describe the way to a friend with 'estar' and the expressions of place: 'El museo está a dos cuadras, a la izquierda'.",
+      "table": {
+        "headers": ["Expression", "Literal", "Natural", "Use"],
+        "rows": [
+          ["disculpe", "excuse", "excuse me", "to approach a stranger"],
+          ["¿me puede decir...?", "to-me you-can tell", "can you tell me...?", "before a question"],
+          ["siga derecho", "continue straight", "go straight ahead", "keep the same direction"],
+          ["dé vuelta a la derecha", "give turn to the right", "turn right", "at a corner or a light"],
+          ["dé vuelta a la izquierda", "give turn to the left", "turn left", "at a corner or a light"],
+          ["camine dos cuadras", "walk two blocks", "walk two blocks", "a distance on foot"],
+          ["cruce la calle", "cross the street", "cross the street", "to the other side"]
+        ]
+      },
+      "examples": [
+        {"target": "Disculpe, ¿me puede decir dónde está la farmacia?", "source": "Excuse me, can you tell me where the pharmacy is?", "source_literal": "Excuse, to-me you-can tell where is the pharmacy?"},
+        {"target": "Siga derecho tres cuadras.", "source": "Go straight ahead for three blocks.", "source_literal": "Continue straight three blocks."},
+        {"target": "En la esquina, dé vuelta a la derecha.", "source": "At the corner, turn right.", "source_literal": "In the corner, give turn to the right."},
+        {"target": "Camine una cuadra y cruce la calle.", "source": "Walk one block and cross the street."},
+        {"target": "El mercado está a la izquierda.", "source": "The market is on the left.", "source_literal": "The market is at the left."}
+      ]
+    }
+  ],
+  "culture": {
+    "title": "Main squares, neighborhoods and the metro",
+    "text": "Almost every Mexican town is built around a central square. In Mexico City and in many other towns it is called 'el zócalo', and around it stand the main church, the government building and shops. In the evenings and on weekends families walk there, children play, and there is often music.\n\nThe name has a story. 'Zócalo' means the base on which a monument stands. In the nineteenth century a monument to Mexican independence was planned for the main square of Mexico City, but only its base was built, and people began to call the whole square 'el zócalo'. The name spread to the central squares of other towns. Beside the main square of Mexico City lie the remains of the great temple of Tenochtitlan, the Aztec city on which Mexico City was built. Mexicans call the temple 'el Templo Mayor', the main temple, and its museum is the one Sara looks for in the first dialogue.\n\nA Mexican city is divided into neighborhoods called 'colonias'. The same street name can appear in many neighborhoods, so an address gives these parts:\n\n- the street and the number: 'calle Hidalgo 25'\n- the neighborhood: 'colonia Roma'\n- the postal code and the city\n\nStreet names often honor national heroes, such as Juárez, Hidalgo and Morelos, or dates in Mexican history, such as '5 de Mayo' and '16 de Septiembre'. Directions given in the street usually rely on landmarks and blocks more than on street names: 'a dos cuadras del mercado', 'enfrente de la farmacia', 'en el semáforo, a la derecha'.\n\nThe Mexico City metro, opened in 1969, gives every station a small picture as well as a name, so that anyone, including people who cannot read, can find their way. The station Chapultepec, a name from Nahuatl, the language of the Aztecs, that means 'hill of the grasshopper', has a grasshopper as its picture."
+  },
+  "readings": [],
+  "exercises": [
+    {
+      "type": "match",
+      "prompt": "Match the places with their English names.",
+      "pairs": [
+        {"target": "el mercado", "source": "the market"},
+        {"target": "la farmacia", "source": "the pharmacy"},
+        {"target": "el museo", "source": "the museum"},
+        {"target": "la plaza", "source": "the square"},
+        {"target": "la esquina", "source": "the corner"},
+        {"target": "el semáforo", "source": "the traffic light"}
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does 'a la izquierda' mean?",
+      "choices": ["straight ahead", "on the right", "on the left", "next to"],
+      "answer_index": 2,
+      "explanation": "'La izquierda' is the left-hand side, so 'a la izquierda' means 'to the left' or 'on the left'."
+    },
+    {
+      "type": "listening_choice",
+      "audio_target": "El museo está a la izquierda.",
+      "choices": ["The museum is on the right.", "The museum is straight ahead.", "The museum is on the left."],
+      "answer_index": 2
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which word means 'straight ahead'?",
+      "choices": ["la derecha", "derecho", "la esquina", "la cuadra"],
+      "answer_index": 1,
+      "explanation": "'Derecho' is an adverb meaning 'straight ahead', as in 'siga derecho'. 'La derecha' is the right-hand side."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "Yo ___ al mercado.",
+      "answers": ["voy"],
+      "hint_source": "I am going to the market.",
+      "explanation": "The form of 'ir' for 'yo' is 'voy', with the ending '-oy' of 'soy' and 'estoy'."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "Mariana y yo ___ a la plaza.",
+      "answers": ["vamos"],
+      "hint_source": "Mariana and I are going to the square.",
+      "explanation": "'Mariana y yo' is 'we', so the verb takes the form for 'nosotros': 'vamos'."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Complete the sentence: 'Diego va ___ centro.'",
+      "choices": ["al", "a el", "en el", "del"],
+      "answer_index": 0,
+      "explanation": "The destination follows 'a', and 'a' plus 'el' must join as 'al'. 'A el' is never written."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "Diego, ¿___ vas?",
+      "answers": ["adónde", "a dónde"],
+      "hint_source": "Diego, where are you going?",
+      "explanation": "With 'ir', the question word takes the preposition 'a' of the destination: 'adónde', also written 'a dónde'. The accent marks a question word."
+    },
+    {
+      "type": "match",
+      "prompt": "Match the expressions of place with their meanings.",
+      "pairs": [
+        {"target": "cerca de", "source": "near"},
+        {"target": "lejos de", "source": "far from"},
+        {"target": "al lado de", "source": "next to"},
+        {"target": "enfrente de", "source": "across from"},
+        {"target": "detrás de", "source": "behind"},
+        {"target": "entre", "source": "between"}
+      ]
+    },
+    {
+      "type": "listening_choice",
+      "audio_target": "La farmacia está detrás del mercado.",
+      "choices": ["The pharmacy is behind the market.", "The pharmacy is next to the market.", "The pharmacy is far from the market."],
+      "answer_index": 0
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "La farmacia está al lado ___ banco.",
+      "answers": ["del"],
+      "hint_source": "The pharmacy is next to the bank.",
+      "explanation": "'Al lado de' ends in 'de', and 'de' plus 'el' must join as 'del'."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which word means 'there', near the person you are speaking to?",
+      "choices": ["aquí", "allá", "ahí"],
+      "answer_index": 2,
+      "explanation": "'Ahí' points to a place near the listener or not far off. 'Aquí' is where the speaker is, and 'allá' is away from both."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Why does 'semáforo' carry a written accent?",
+      "choices": ["It is stressed on the third syllable from the end, and every such word is marked.", "The accent tells it apart from another word spelled the same way.", "A stressed vowel stands beside a weak vowel.", "It ends in a consonant."],
+      "answer_index": 0,
+      "explanation": "se-MÁ-fo-ro is an esdrújula. No ending predicts stress on the third syllable from the end, so every esdrújula carries an accent."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Why does 'ahí' carry a written accent?",
+      "choices": ["It is stressed on the third syllable from the end.", "It keeps the stressed 'i' in a syllable of its own, apart from the 'a'.", "It ends in a consonant.", "It shows that the 'h' is silent."],
+      "answer_index": 1,
+      "explanation": "Without the accent, 'a' and 'i' would form the diphthong 'ai', one syllable, as in 'hay'. A stressed 'i' beside 'a' takes the hiatus accent, so 'ahí' has two syllables: a-HÍ."
+    },
+    {
+      "type": "dictation",
+      "audio_target": "El mercado está cerca.",
+      "hint_source": "The market is nearby."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "No ___ dónde está el museo.",
+      "answers": ["sé"],
+      "hint_source": "I do not know where the museum is.",
+      "explanation": "Knowing where something is is knowing a fact, so the verb is 'saber'. Its form for 'yo' is 'sé', with the accent that tells it from 'se'."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "Mariana, ¿___ a mi amigo Daniel?",
+      "answers": ["conoces"],
+      "hint_source": "Mariana, do you know my friend Daniel?",
+      "explanation": "Knowing a person takes 'conocer', and 'tú' takes 'conoces'. The 'a' before 'mi amigo' marks the person as the direct object."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which verb completes '¿___ nadar?' (Do you know how to swim?)",
+      "choices": ["Conoces", "Vas", "Sabes"],
+      "answer_index": 2,
+      "explanation": "Knowing how to do something is 'saber' plus an infinitive."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "In which sentence is the 'a' correct?",
+      "choices": ["No conozco a Puebla.", "No conozco a doña Lupe.", "No conozco a la plaza."],
+      "answer_index": 1,
+      "explanation": "The preposition 'a' goes before a specific person who is a direct object. Puebla and the square are places, so they take no 'a'."
+    },
+    {
+      "type": "fill_blank",
+      "prompt_target": "Conozco ___ maestro de Sara.",
+      "answers": ["al"],
+      "hint_source": "I know Sara's teacher.",
+      "explanation": "The teacher is a specific person, so 'a' goes before him, and 'a' plus 'el' joins as 'al'."
+    },
+    {
+      "type": "listening_choice",
+      "audio_target": "¿Conoces a Javier?",
+      "choices": ["Do you know where Javier is?", "Do you know Javier?", "Are you going with Javier?"],
+      "answer_index": 1
+    },
+    {
+      "type": "dictation",
+      "audio_target": "Vamos al mercado.",
+      "hint_source": "We are going to the market."
+    },
+    {
+      "type": "order_words",
+      "prompt_source": "Where is the pharmacy?",
+      "words": ["¿Dónde", "está", "la", "farmacia?"],
+      "distractors": ["es"]
+    },
+    {
+      "type": "order_words",
+      "prompt_source": "My car is across from the square.",
+      "words": ["Mi", "carro", "está", "enfrente", "de", "la", "plaza."],
+      "distractors": ["es", "del"]
+    },
+    {
+      "type": "order_words",
+      "prompt_source": "I do not know Diego's sister.",
+      "words": ["No", "conozco", "a", "la", "hermana", "de", "Diego."],
+      "distractors": ["sé"]
+    },
+    {
+      "type": "order_words",
+      "prompt_source": "Walk two blocks and cross the street.",
+      "words": ["Camine", "dos", "cuadras", "y", "cruce", "la", "calle."],
+      "distractors": ["derecho"]
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "In the first dialogue, why does Luis say 'siga' and 'dé vuelta' to Sara?",
+      "choices": ["He addresses her, a stranger, as 'usted', and these are the direction phrases for 'usted'.", "She is his friend.", "He is speaking to a group."],
+      "answer_index": 0,
+      "explanation": "Sara and Luis do not know each other, so they use 'usted', and the direction phrases 'siga', 'dé vuelta', 'camine' and 'cruce' are the forms for 'usted'."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "In the second dialogue, where is the pharmacy?",
+      "choices": ["Behind the museum", "Three blocks from the square", "Across from the traffic light", "Between the bank and the café"],
+      "answer_index": 3,
+      "explanation": "Mariana says: 'Está aquí, entre el banco y el café.' The market is the place behind the museum."
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "In the third dialogue, what does Daniel say he knows how to do?",
+      "choices": ["dance", "listen", "cook"],
+      "answer_index": 1,
+      "explanation": "Daniel says 'No, no sé bailar. ¡Pero sé escuchar!': he cannot dance, but he knows how to listen. 'Saber' followed by an infinitive names a skill."
+    },
+    {
+      "type": "translate_to_target",
+      "prompt_source": "We are going downtown.",
+      "answers": ["Vamos al centro.", "Nosotros vamos al centro.", "Nosotras vamos al centro."],
+      "explanation": "'Ir a' plus 'el centro' gives 'al centro'."
+    },
+    {
+      "type": "translate_to_target",
+      "prompt_source": "The market is far from the museum.",
+      "answers": ["El mercado está lejos del museo."],
+      "explanation": "Location takes 'estar', 'lejos' takes 'de' before a noun, and 'de' plus 'el' gives 'del'."
+    },
+    {
+      "type": "translate_to_target",
+      "prompt_source": "Do you know where the museum is? (to a friend)",
+      "answers": ["¿Sabes dónde está el museo?", "¿Tú sabes dónde está el museo?", "¿Sabes tú dónde está el museo?"],
+      "explanation": "Knowing where something is is a fact, so the verb is 'saber'; 'dónde' keeps its accent inside the question."
+    },
+    {
+      "type": "translate_to_target",
+      "prompt_source": "I know Valeria.",
+      "answers": ["Conozco a Valeria.", "Yo conozco a Valeria."],
+      "explanation": "Knowing a person takes 'conocer', and the person takes the preposition 'a'."
+    }
+  ]
+}
