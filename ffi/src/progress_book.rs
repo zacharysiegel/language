@@ -26,6 +26,7 @@ pub enum AudioEngineRecord {
     Auto,
     Kokoro,
     MacosSay,
+    Zonos,
 }
 
 impl From<AudioEngineRecord> for AudioEngineKind {
@@ -34,6 +35,7 @@ impl From<AudioEngineRecord> for AudioEngineKind {
             AudioEngineRecord::Auto => AudioEngineKind::Auto,
             AudioEngineRecord::Kokoro => AudioEngineKind::Kokoro,
             AudioEngineRecord::MacosSay => AudioEngineKind::MacosSay,
+            AudioEngineRecord::Zonos => AudioEngineKind::Zonos,
         }
     }
 }
@@ -44,6 +46,7 @@ impl From<AudioEngineKind> for AudioEngineRecord {
             AudioEngineKind::Auto => AudioEngineRecord::Auto,
             AudioEngineKind::Kokoro => AudioEngineRecord::Kokoro,
             AudioEngineKind::MacosSay => AudioEngineRecord::MacosSay,
+            AudioEngineKind::Zonos => AudioEngineRecord::Zonos,
         }
     }
 }

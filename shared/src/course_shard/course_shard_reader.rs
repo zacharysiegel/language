@@ -163,18 +163,24 @@ fn read_vocabulary(database: &ReadOnlyDatabase) -> Result<BTreeMap<String, Vec<V
     Ok(vocabulary_by_unit)
 }
 
+/* A recording by an engine this build does not know is left out, so a later engine's recordings do not make the shard unreadable. */
 fn read_clip_audio(database: &ReadOnlyDatabase) -> Result<Vec<ClipAudioEntry>, AppError> {
-    let records: Vec<SqlRecord> = database.query(
-        "select clip_key, engine_code, audio_sha256, audio_size_bytes from clip_audio order by clip_key asc, engine_code asc;",
-    )?;
+    let recording_table: &str = clip_recording_table_name(database)?;
+    let records: Vec<SqlRecord> = database.query(&format!(
+        "select clip_key, engine_code, audio_sha256, audio_size_bytes from {recording_table} order by clip_key asc, engine_code asc;",
+    ))?;
     let mut entries: Vec<ClipAudioEntry> = Vec::with_capacity(records.len());
 
     for record in &records {
         let engine_code: String = record.text(1)?;
+        let Ok(engine) = VoiceEngineKind::try_from(engine_code.as_str())
+        else {
+            continue;
+        };
 
         entries.push(ClipAudioEntry {
             clip_key: record.text(0)?,
-            engine: VoiceEngineKind::try_from(engine_code.as_str())?,
+            engine,
             audio_sha256: record.text(2)?,
             audio_size_bytes: u64::try_from(record.integer(3)?)
                 .map_err(|_| AppError::from("course shard: negative audio size".to_string()))?,
@@ -182,6 +188,18 @@ fn read_clip_audio(database: &ReadOnlyDatabase) -> Result<Vec<ClipAudioEntry>, A
     }
 
     Ok(entries)
+}
+
+/* Shards written before the `clip_recording` table hold every recording in the `clip_audio` table. */
+fn clip_recording_table_name(database: &ReadOnlyDatabase) -> Result<&'static str, AppError> {
+    let records: Vec<SqlRecord> =
+        database.query("select name from sqlite_master where type = 'table' and name = 'clip_recording';")?;
+
+    if records.is_empty() {
+        return Ok("clip_audio");
+    }
+
+    Ok("clip_recording")
 }
 
 fn read_culture_note(database: &ReadOnlyDatabase) -> Result<CultureNote, AppError> {

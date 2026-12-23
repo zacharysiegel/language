@@ -17,19 +17,20 @@ pub enum ReviewDirectionKind {
     Mixed,
 }
 
-/// Which recorded voice set plays. `Auto` uses the macOS voice for one- and two-word clips and the neural voice for longer ones.
+/// Which recorded voice set plays. `Auto` uses the macOS voice for one- and two-word clips and the Kokoro voice for longer ones.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum AudioEngineKind {
     Auto,
     Kokoro,
     MacosSay,
+    Zonos,
 }
 
 const AUTO_SHORT_CLIP_WORD_LIMIT: usize = 2;
 
 impl AudioEngineKind {
-    pub const ALL: [AudioEngineKind; 3] = [AudioEngineKind::Auto, AudioEngineKind::Kokoro, AudioEngineKind::MacosSay];
+    pub const ALL: [AudioEngineKind; 4] = [AudioEngineKind::Auto, AudioEngineKind::Kokoro, AudioEngineKind::MacosSay, AudioEngineKind::Zonos];
 
     /// `Auto` and each of `recorded_engines`, or none when fewer than two engines recorded the course's clips.
     pub fn choices_for_course(recorded_engines: &[VoiceEngineKind]) -> Vec<AudioEngineKind> {
@@ -64,6 +65,7 @@ impl AudioEngineKind {
         match self {
             AudioEngineKind::Kokoro => VoiceEngineKind::Kokoro,
             AudioEngineKind::MacosSay => VoiceEngineKind::MacosSay,
+            AudioEngineKind::Zonos => VoiceEngineKind::Zonos,
             AudioEngineKind::Auto if longest_word_count <= AUTO_SHORT_CLIP_WORD_LIMIT => VoiceEngineKind::MacosSay,
             AudioEngineKind::Auto => VoiceEngineKind::Kokoro,
         }
@@ -75,6 +77,7 @@ impl From<VoiceEngineKind> for AudioEngineKind {
         match engine {
             VoiceEngineKind::Kokoro => AudioEngineKind::Kokoro,
             VoiceEngineKind::MacosSay => AudioEngineKind::MacosSay,
+            VoiceEngineKind::Zonos => AudioEngineKind::Zonos,
         }
     }
 }
@@ -1086,6 +1089,7 @@ mod tests {
         assert_eq!(AudioEngineKind::Auto.voice_engine_for("Oi, tudo bem?"), VoiceEngineKind::Kokoro);
         assert_eq!(AudioEngineKind::Kokoro.voice_engine_for("o"), VoiceEngineKind::Kokoro);
         assert_eq!(AudioEngineKind::MacosSay.voice_engine_for("Eu moro aqui agora."), VoiceEngineKind::MacosSay);
+        assert_eq!(AudioEngineKind::Zonos.voice_engine_for("o"), VoiceEngineKind::Zonos);
     }
 
     #[test]

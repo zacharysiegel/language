@@ -163,6 +163,7 @@ fn audio_engine_option_value(engine: AudioEngineKind) -> &'static str {
         AudioEngineKind::Auto => "auto",
         AudioEngineKind::Kokoro => "kokoro",
         AudioEngineKind::MacosSay => "macos_say",
+        AudioEngineKind::Zonos => "zonos",
     }
 }
 
@@ -171,6 +172,7 @@ fn audio_engine_option_label(engine: AudioEngineKind) -> &'static str {
         AudioEngineKind::Auto => "Auto",
         AudioEngineKind::Kokoro => "Neural (Kokoro)",
         AudioEngineKind::MacosSay => "macOS",
+        AudioEngineKind::Zonos => "Neural (Zonos)",
     }
 }
 

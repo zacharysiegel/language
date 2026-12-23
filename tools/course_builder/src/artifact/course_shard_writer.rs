@@ -115,7 +115,7 @@ fn insert_clips(transaction: &Transaction, clip_keys: &BTreeSet<String>, clip_ca
     let mut clip_statement: rusqlite::Statement<'_> =
         transaction.prepare("insert into clip (clip_key, persona, spoken_text) values (?1, ?2, ?3);")?;
     let mut audio_statement: rusqlite::Statement<'_> = transaction.prepare(
-        "insert into clip_audio (clip_key, engine_code, audio_sha256, audio_size_bytes) values (?1, ?2, ?3, ?4);",
+        "insert into clip_recording (clip_key, engine_code, audio_sha256, audio_size_bytes) values (?1, ?2, ?3, ?4);",
     )?;
 
     for clip_key in clip_keys {
@@ -569,5 +569,50 @@ mod tests {
         let expected_clip_count: usize = lesson_clip_keys(unit).len();
 
         assert_eq!(unit_contents.clip_audio.len(), expected_clip_count * VoiceEngineKind::ALL.len());
+    }
+
+    fn write_first_unit_shard(directory: &Path) -> PathBuf {
+        let mut plan: AudioPlan = AudioPlan::new();
+        let course: Course = test_courses::read_keyed_courses(&mut plan).remove(0);
+        let audio_index: ClipAudioIndex = synthetic_audio_index(&plan);
+        let clip_catalog: ClipCatalog = ClipCatalog {
+            plan: &plan,
+            audio_index: &audio_index,
+        };
+        let unit_path: PathBuf = directory.join("unit.sqlite");
+
+        write_unit_shard(&unit_path, &course.units[0], &clip_catalog).unwrap();
+
+        unit_path
+    }
+
+    #[test]
+    fn the_clip_audio_view_holds_only_the_engines_that_readers_built_before_clip_recording_know() {
+        let directory: tempfile::TempDir = tempfile::tempdir().unwrap();
+        let connection: Connection = Connection::open(write_first_unit_shard(directory.path())).unwrap();
+        let mut statement: rusqlite::Statement<'_> = connection.prepare("select distinct engine_code from clip_audio order by engine_code asc;").unwrap();
+        let engine_codes: Vec<String> = statement.query_map([], |record| record.get(0)).unwrap().map(Result::unwrap).collect();
+
+        assert_eq!(engine_codes, vec!["kokoro".to_string(), "macos_say".to_string()]);
+    }
+
+    #[test]
+    fn a_recording_by_an_unknown_engine_is_left_out_of_the_read_shard() {
+        let directory: tempfile::TempDir = tempfile::tempdir().unwrap();
+        let unit_path: PathBuf = write_first_unit_shard(directory.path());
+        let connection: Connection = Connection::open(&unit_path).unwrap();
+        let known_count: usize = shared::course_shard::read_unit_shard(&fs::read(&unit_path).unwrap()).unwrap().clip_audio.len();
+
+        connection
+            .execute(
+                "insert into clip_recording (clip_key, engine_code, audio_sha256, audio_size_bytes) select clip_key, 'future_engine', audio_sha256, audio_size_bytes from clip_recording where engine_code = 'kokoro';",
+                [],
+            )
+            .unwrap();
+        connection.close().map_err(|(_, error)| error).unwrap();
+
+        let unit_contents: UnitShardContents = shared::course_shard::read_unit_shard(&fs::read(&unit_path).unwrap()).unwrap();
+
+        assert_eq!(unit_contents.clip_audio.len(), known_count);
     }
 }

@@ -6,15 +6,17 @@ use crate::course::{CourseOutline, UnitLesson};
 pub enum VoiceEngineKind {
     Kokoro,
     MacosSay,
+    Zonos,
 }
 
 impl VoiceEngineKind {
-    pub const ALL: [VoiceEngineKind; 2] = [VoiceEngineKind::Kokoro, VoiceEngineKind::MacosSay];
+    pub const ALL: [VoiceEngineKind; 3] = [VoiceEngineKind::Kokoro, VoiceEngineKind::MacosSay, VoiceEngineKind::Zonos];
 
     pub fn code(self) -> &'static str {
         match self {
             VoiceEngineKind::Kokoro => "kokoro",
             VoiceEngineKind::MacosSay => "macos_say",
+            VoiceEngineKind::Zonos => "zonos",
         }
     }
 }

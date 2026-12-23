@@ -146,8 +146,9 @@ private struct VoiceOption {
     let engine: AudioEngineRecord
 
     static let all: [VoiceOption] = [
-        VoiceOption(identifier: "auto", title: "Auto", detail: "The macOS voice for one- and two-word clips, the neural voice for longer ones", engine: .auto),
-        VoiceOption(identifier: "kokoro", title: "Neural (Kokoro)", detail: "Every clip in the neural voice", engine: .kokoro),
+        VoiceOption(identifier: "auto", title: "Auto", detail: "The macOS voice for one- and two-word clips, the Kokoro voice for longer ones", engine: .auto),
+        VoiceOption(identifier: "kokoro", title: "Neural (Kokoro)", detail: "Every clip in the Kokoro neural voice", engine: .kokoro),
         VoiceOption(identifier: "macos_say", title: "macOS", detail: "Every clip in the macOS voices", engine: .macosSay),
+        VoiceOption(identifier: "zonos", title: "Neural (Zonos)", detail: "Every clip in the Zonos neural voices", engine: .zonos),
     ]
 }
