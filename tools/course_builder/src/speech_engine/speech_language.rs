@@ -2,6 +2,7 @@ use shared::AppError;
 use shared::course;
 
 use crate::speech_engine::VoiceProfile;
+use crate::zonos::transcript_match::TranscriptTolerance;
 
 /// The voices one engine has for each persona in one language.
 #[derive(Debug, PartialEq)]
@@ -20,6 +21,20 @@ pub struct KokoroSpeech {
     pub voices: PersonaVoices,
 }
 
+/// What ZONOS3-Mini needs to speak one target language, and to check a recording by speech recognition.
+#[derive(Debug, PartialEq)]
+pub struct ZonosSpeech {
+    /// The code `zonos3-server` takes for the language.
+    pub language_code: &'static str,
+    /// The code in the name of the runtime's alignment-head file for the language.
+    pub alignment_heads_code: &'static str,
+    /// The code Whisper takes for the language.
+    pub recognition_language_code: &'static str,
+    pub transcript_tolerance: TranscriptTolerance,
+    /// Each `voice_id` names a voice of the ZONOS voice registry, and each speed is 1.0: ZONOS3-Mini speaks at the rate it chooses.
+    pub voices: PersonaVoices,
+}
+
 /// What the speech engines need to speak one target language.
 #[derive(Debug, PartialEq)]
 pub struct SpeechLanguage {
@@ -27,6 +42,8 @@ pub struct SpeechLanguage {
     pub language_tag: &'static str,
     /// `None` when Kokoro has no voices for the language.
     pub kokoro: Option<KokoroSpeech>,
+    /// `None` when ZONOS has no voices for the language.
+    pub zonos: Option<ZonosSpeech>,
     pub macos_voices: PersonaVoices,
     /// Function words that cannot stand alone, each with the short phrase it is spoken in.
     pub isolated_word_phrases: &'static [(&'static str, &'static str)],
@@ -35,6 +52,19 @@ pub struct SpeechLanguage {
 const fn profile(voice_id: &'static str, speed: f32) -> VoiceProfile {
     VoiceProfile { voice_id, speed }
 }
+
+
+/* Above the errors Whisper makes of its own on correctly spoken sentences (under 0.09 of the characters) and below most skipped or added words; Whisper hears one or two words alone less reliably. */
+const ZONOS_TRANSCRIPT_TOLERANCE: TranscriptTolerance = TranscriptTolerance {
+    maximum_sentence_character_error_proportion: 0.10,
+    maximum_short_text_character_error_proportion: 0.25,
+};
+
+/* Whisper makes more errors of its own in Ukrainian, up to about 0.11 of a sentence's characters, often Russian spellings of Ukrainian words. */
+const UKRAINIAN_ZONOS_TRANSCRIPT_TOLERANCE: TranscriptTolerance = TranscriptTolerance {
+    maximum_sentence_character_error_proportion: 0.12,
+    maximum_short_text_character_error_proportion: 0.34,
+};
 
 pub const BRAZILIAN_PORTUGUESE: SpeechLanguage = SpeechLanguage {
     language_tag: course::BRAZILIAN_PORTUGUESE_LANGUAGE_TAG,
@@ -51,6 +81,24 @@ pub const BRAZILIAN_PORTUGUESE: SpeechLanguage = SpeechLanguage {
                 profile("pf_dora", 0.9),
                 profile("pm_alex", 0.9),
                 profile("pm_santa", 0.9),
+            ],
+        },
+    }),
+    zonos: Some(ZonosSpeech {
+        language_code: "pt_br",
+        alignment_heads_code: "pt",
+        recognition_language_code: "pt",
+        transcript_tolerance: ZONOS_TRANSCRIPT_TOLERANCE,
+        voices: PersonaVoices {
+            narrator: profile("pt_br_female_1", 1.0),
+            female_speakers: &[profile("pt_br_female_1", 1.0), profile("pt_br_female_2", 1.0), profile("pt_br_female_3", 1.0)],
+            male_speakers: &[profile("pt_br_male_1", 1.0), profile("pt_br_male_2", 1.0)],
+            listening_pool: &[
+                profile("pt_br_female_1", 1.0),
+                profile("pt_br_male_1", 1.0),
+                profile("pt_br_female_2", 1.0),
+                profile("pt_br_male_2", 1.0),
+                profile("pt_br_female_3", 1.0),
             ],
         },
     }),
@@ -116,6 +164,23 @@ pub const MEXICAN_SPANISH: SpeechLanguage = SpeechLanguage {
             ],
         },
     }),
+    zonos: Some(ZonosSpeech {
+        language_code: "es",
+        alignment_heads_code: "es",
+        recognition_language_code: "es",
+        transcript_tolerance: ZONOS_TRANSCRIPT_TOLERANCE,
+        voices: PersonaVoices {
+            narrator: profile("es_419_female_1", 1.0),
+            female_speakers: &[profile("es_419_female_1", 1.0), profile("es_419_female_2", 1.0)],
+            male_speakers: &[profile("es_419_male_1", 1.0), profile("es_419_male_2", 1.0)],
+            listening_pool: &[
+                profile("es_419_female_1", 1.0),
+                profile("es_419_male_1", 1.0),
+                profile("es_419_female_2", 1.0),
+                profile("es_419_male_2", 1.0),
+            ],
+        },
+    }),
     macos_voices: PersonaVoices {
         narrator: profile("Paulina", 1.0),
         female_speakers: &[
@@ -164,6 +229,24 @@ pub const MEXICAN_SPANISH: SpeechLanguage = SpeechLanguage {
 pub const FRENCH: SpeechLanguage = SpeechLanguage {
     language_tag: course::FRENCH_LANGUAGE_TAG,
     kokoro: None,
+    zonos: Some(ZonosSpeech {
+        language_code: "fr_fr",
+        alignment_heads_code: "fr",
+        recognition_language_code: "fr",
+        transcript_tolerance: ZONOS_TRANSCRIPT_TOLERANCE,
+        voices: PersonaVoices {
+            narrator: profile("fr_fr_female_1", 1.0),
+            female_speakers: &[profile("fr_fr_female_1", 1.0), profile("fr_fr_female_2", 1.0), profile("fr_fr_female_3", 1.0)],
+            male_speakers: &[profile("fr_fr_male_1", 1.0), profile("fr_fr_male_2", 1.0)],
+            listening_pool: &[
+                profile("fr_fr_female_1", 1.0),
+                profile("fr_fr_male_1", 1.0),
+                profile("fr_fr_female_2", 1.0),
+                profile("fr_fr_male_2", 1.0),
+                profile("fr_fr_female_3", 1.0),
+            ],
+        },
+    }),
     macos_voices: PersonaVoices {
         narrator: profile("Thomas", 1.0),
         female_speakers: &[
@@ -207,6 +290,25 @@ pub const FRENCH: SpeechLanguage = SpeechLanguage {
 pub const GERMAN: SpeechLanguage = SpeechLanguage {
     language_tag: course::GERMAN_LANGUAGE_TAG,
     kokoro: None,
+    zonos: Some(ZonosSpeech {
+        language_code: "de",
+        alignment_heads_code: "de",
+        recognition_language_code: "de",
+        transcript_tolerance: ZONOS_TRANSCRIPT_TOLERANCE,
+        voices: PersonaVoices {
+            narrator: profile("de_de_female_1", 1.0),
+            female_speakers: &[profile("de_de_female_1", 1.0), profile("de_de_female_2", 1.0), profile("de_de_female_3", 1.0)],
+            male_speakers: &[profile("de_de_male_1", 1.0), profile("de_de_male_2", 1.0), profile("de_de_male_3", 1.0)],
+            listening_pool: &[
+                profile("de_de_female_1", 1.0),
+                profile("de_de_male_1", 1.0),
+                profile("de_de_female_2", 1.0),
+                profile("de_de_male_2", 1.0),
+                profile("de_de_female_3", 1.0),
+                profile("de_de_male_3", 1.0),
+            ],
+        },
+    }),
     macos_voices: PersonaVoices {
         narrator: profile("Anna", 1.0),
         female_speakers: &[
@@ -249,6 +351,25 @@ pub const GERMAN: SpeechLanguage = SpeechLanguage {
 pub const RUSSIAN: SpeechLanguage = SpeechLanguage {
     language_tag: course::RUSSIAN_LANGUAGE_TAG,
     kokoro: None,
+    zonos: Some(ZonosSpeech {
+        language_code: "ru",
+        alignment_heads_code: "ru",
+        recognition_language_code: "ru",
+        transcript_tolerance: ZONOS_TRANSCRIPT_TOLERANCE,
+        voices: PersonaVoices {
+            narrator: profile("ru_ru_female_1", 1.0),
+            female_speakers: &[profile("ru_ru_female_1", 1.0), profile("ru_ru_female_2", 1.0), profile("ru_ru_female_3", 1.0)],
+            male_speakers: &[profile("ru_ru_male_1", 1.0), profile("ru_ru_male_2", 1.0), profile("ru_ru_male_3", 1.0)],
+            listening_pool: &[
+                profile("ru_ru_female_1", 1.0),
+                profile("ru_ru_male_1", 1.0),
+                profile("ru_ru_female_2", 1.0),
+                profile("ru_ru_male_2", 1.0),
+                profile("ru_ru_female_3", 1.0),
+                profile("ru_ru_male_3", 1.0),
+            ],
+        },
+    }),
     macos_voices: PersonaVoices {
         narrator: profile("Milena (Enhanced)", 1.0),
         female_speakers: &[profile("Milena (Enhanced)", 1.0), profile("Katya (Enhanced)", 1.0)],
@@ -273,6 +394,23 @@ pub const RUSSIAN: SpeechLanguage = SpeechLanguage {
 pub const UKRAINIAN: SpeechLanguage = SpeechLanguage {
     language_tag: course::UKRAINIAN_LANGUAGE_TAG,
     kokoro: None,
+    zonos: Some(ZonosSpeech {
+        language_code: "uk",
+        alignment_heads_code: "uk",
+        recognition_language_code: "uk",
+        transcript_tolerance: UKRAINIAN_ZONOS_TRANSCRIPT_TOLERANCE,
+        voices: PersonaVoices {
+            narrator: profile("uk_ua_female_1", 1.0),
+            female_speakers: &[profile("uk_ua_female_1", 1.0), profile("uk_ua_female_2", 1.0)],
+            male_speakers: &[profile("uk_ua_male_1", 1.0), profile("uk_ua_male_2", 1.0)],
+            listening_pool: &[
+                profile("uk_ua_female_1", 1.0),
+                profile("uk_ua_male_1", 1.0),
+                profile("uk_ua_female_2", 1.0),
+                profile("uk_ua_male_2", 1.0),
+            ],
+        },
+    }),
     macos_voices: PersonaVoices {
         narrator: profile("Lesya (Enhanced)", 1.0),
         female_speakers: &[profile("Lesya (Enhanced)", 1.0), profile("Lesya", 1.0)],
@@ -290,7 +428,7 @@ pub const UKRAINIAN: SpeechLanguage = SpeechLanguage {
     ],
 };
 
-const SPEECH_LANGUAGES: [&SpeechLanguage; 6] = [&BRAZILIAN_PORTUGUESE, &MEXICAN_SPANISH, &FRENCH, &GERMAN, &RUSSIAN, &UKRAINIAN];
+pub const SPEECH_LANGUAGES: [&SpeechLanguage; 6] = [&BRAZILIAN_PORTUGUESE, &MEXICAN_SPANISH, &FRENCH, &GERMAN, &RUSSIAN, &UKRAINIAN];
 
 /// The voices for a course's target language; an error names a language no engine is set up to speak.
 pub fn speech_language(language_tag: &str) -> Result<&'static SpeechLanguage, AppError> {

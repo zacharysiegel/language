@@ -216,6 +216,23 @@ fn encode_voice(models_directory: &Path, encoder_files: &SpeakerEncoderFiles, vo
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::speech_engine::{self, LISTENING_PERSONA_COUNT, PersonaKind, SpeechEngineKind};
+
+    #[test]
+    fn every_zonos_persona_voice_is_in_the_registry() {
+        for language in speech_engine::SPEECH_LANGUAGES {
+            let personas: Vec<PersonaKind> = [PersonaKind::Narrator, PersonaKind::FemaleSpeaker(0), PersonaKind::FemaleSpeaker(1), PersonaKind::MaleSpeaker(0), PersonaKind::MaleSpeaker(1)]
+                .into_iter()
+                .chain((0..LISTENING_PERSONA_COUNT).map(PersonaKind::ListeningExercise))
+                .collect();
+
+            for persona in personas {
+                let voice_id: &str = SpeechEngineKind::Zonos.profile_for(language, persona).unwrap().voice_id;
+
+                assert!(voice_source(voice_id).is_ok(), "{voice_id}");
+            }
+        }
+    }
 
     #[test]
     fn every_registry_voice_names_an_archive_of_the_registry() {

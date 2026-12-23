@@ -16,6 +16,7 @@ use crate::kokoro::kokoro_synthesis;
 use crate::speech_engine::{self, ResolvedUtterance, SpeechEngineKind, SpeechLanguage, VoiceProfile};
 use crate::work_pool;
 use crate::workspace::WorkspacePaths;
+use crate::zonos::zonos_synthesis;
 
 const SAY_WORKER_COUNT: usize = 6;
 const MINIMUM_VALID_FILE_BYTES: u64 = 500;
@@ -29,7 +30,12 @@ pub fn synthesize_missing_audio(plan: &AudioPlan, paths: &WorkspacePaths, engine
     let engine_results: Vec<Result<(), String>> = thread::scope(|scope| {
         let engine_threads: Vec<thread::ScopedJoinHandle<'_, Result<(), String>>> = engines
             .iter()
-            .map(|engine| scope.spawn(move || synthesize_missing_engine_audio(plan, paths, *engine).map_err(|error| error.to_string())))
+            .map(|engine| {
+                scope.spawn(move || {
+                    synthesize_missing_engine_audio(plan, &paths.engine_clip_directory(*engine), &paths.models_directory, *engine)
+                        .map_err(|error| error.to_string())
+                })
+            })
             .collect();
 
         engine_threads
@@ -47,15 +53,19 @@ pub fn synthesize_missing_audio(plan: &AudioPlan, paths: &WorkspacePaths, engine
     Ok(())
 }
 
-fn synthesize_missing_engine_audio(plan: &AudioPlan, paths: &WorkspacePaths, engine: SpeechEngineKind) -> Result<(), AppError> {
-    let engine_directory: PathBuf = paths.engine_clip_directory(engine);
-
-    prepare_engine_directory(&engine_directory, engine)?;
+/// Synthesizes the plan's clips that `engine_directory` lacks with one engine.
+pub fn synthesize_missing_engine_audio(
+    plan: &AudioPlan,
+    engine_directory: &Path,
+    models_directory: &Path,
+    engine: SpeechEngineKind,
+) -> Result<(), AppError> {
+    prepare_engine_directory(engine_directory, engine)?;
 
     let missing_clip_resolutions: Vec<Option<(String, ResolvedUtterance)>> = plan
         .utterances
         .iter()
-        .filter(|(clip_key, _)| !is_valid_audio_file(&clip_file_path(&engine_directory, clip_key)))
+        .filter(|(clip_key, _)| !is_valid_audio_file(&clip_file_path(engine_directory, clip_key)))
         .map(|(clip_key, utterance)| resolve(engine, utterance).map(|resolved| resolved.map(|resolved| (clip_file_name(clip_key), resolved))))
         .collect::<Result<Vec<Option<(String, ResolvedUtterance)>>, AppError>>()?;
     let missing_clips: Vec<(String, ResolvedUtterance)> = missing_clip_resolutions.into_iter().flatten().collect();
@@ -68,8 +78,9 @@ fn synthesize_missing_engine_audio(plan: &AudioPlan, paths: &WorkspacePaths, eng
     );
 
     match engine {
-        SpeechEngineKind::Kokoro => kokoro_synthesis::synthesize_clips(&missing_clips, &engine_directory, &paths.models_directory),
-        SpeechEngineKind::MacosSay => synthesize_with_macos_say(&missing_clips, &engine_directory),
+        SpeechEngineKind::Kokoro => kokoro_synthesis::synthesize_clips(&missing_clips, engine_directory, models_directory),
+        SpeechEngineKind::MacosSay => synthesize_with_macos_say(&missing_clips, engine_directory),
+        SpeechEngineKind::Zonos => zonos_synthesis::synthesize_clips(&missing_clips, engine_directory, models_directory),
     }
 }
 
@@ -304,7 +315,7 @@ mod tests {
             },
         );
 
-        synthesize_missing_engine_audio(&plan, &paths, SpeechEngineKind::Kokoro).unwrap();
+        synthesize_missing_engine_audio(&plan, &paths.engine_clip_directory(SpeechEngineKind::Kokoro), &paths.models_directory, SpeechEngineKind::Kokoro).unwrap();
 
         assert!(!clip_file_path(&paths.engine_clip_directory(SpeechEngineKind::Kokoro), "russian_clip").exists());
     }

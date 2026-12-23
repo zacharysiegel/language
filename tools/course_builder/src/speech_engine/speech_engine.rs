@@ -9,6 +9,7 @@ pub const LISTENING_PERSONA_COUNT: usize = 6;
 pub enum SpeechEngineKind {
     Kokoro,
     MacosSay,
+    Zonos,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -46,12 +47,13 @@ impl PersonaKind {
 }
 
 impl SpeechEngineKind {
-    pub const ALL: [SpeechEngineKind; 2] = [SpeechEngineKind::Kokoro, SpeechEngineKind::MacosSay];
+    pub const ALL: [SpeechEngineKind; 3] = [SpeechEngineKind::Kokoro, SpeechEngineKind::MacosSay, SpeechEngineKind::Zonos];
 
     pub fn voice_engine(self) -> VoiceEngineKind {
         match self {
             SpeechEngineKind::Kokoro => VoiceEngineKind::Kokoro,
             SpeechEngineKind::MacosSay => VoiceEngineKind::MacosSay,
+            SpeechEngineKind::Zonos => VoiceEngineKind::Zonos,
         }
     }
 
@@ -64,6 +66,7 @@ impl SpeechEngineKind {
         match self {
             SpeechEngineKind::Kokoro => 3,
             SpeechEngineKind::MacosSay => 1,
+            SpeechEngineKind::Zonos => 1,
         }
     }
 
@@ -72,6 +75,7 @@ impl SpeechEngineKind {
         let voices: &PersonaVoices = match self {
             SpeechEngineKind::Kokoro => &language.kokoro.as_ref()?.voices,
             SpeechEngineKind::MacosSay => &language.macos_voices,
+            SpeechEngineKind::Zonos => &language.zonos.as_ref()?.voices,
         };
 
         let profile: VoiceProfile = match persona {
@@ -114,6 +118,20 @@ mod tests {
                 .voice_id;
 
             assert!(voice_id.starts_with("pf_") || voice_id.starts_with("pm_"));
+        }
+    }
+
+    #[test]
+    fn every_zonos_voice_profile_leaves_the_speed_to_the_model() {
+        for language in crate::speech_engine::SPEECH_LANGUAGES {
+            let voices: &PersonaVoices = &language.zonos.as_ref().unwrap().voices;
+            let profiles: Vec<&VoiceProfile> = std::iter::once(&voices.narrator)
+                .chain(voices.female_speakers)
+                .chain(voices.male_speakers)
+                .chain(voices.listening_pool)
+                .collect();
+
+            assert!(profiles.iter().all(|profile| profile.speed == 1.0), "{}", language.language_tag);
         }
     }
 
