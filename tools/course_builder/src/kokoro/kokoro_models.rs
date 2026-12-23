@@ -11,7 +11,7 @@ const ONNX_RUNTIME_DIRECTORY: &str = "onnxruntime";
 const ONNX_RUNTIME_LIBRARY_PATH: &str = "onnxruntime/onnxruntime-osx-arm64-1.30.0/lib/libonnxruntime.dylib";
 const ONNX_RUNTIME_ARCHIVE_NAME: &str = "onnxruntime.tgz";
 
-const MODEL_FILES: [PinnedFile; 8] = [
+const MODEL_FILES: [PinnedFile<'static>; 8] = [
     PinnedFile {
         relative_path: "config.json",
         url: "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/config.json",
@@ -62,7 +62,7 @@ const MODEL_FILES: [PinnedFile; 8] = [
     },
 ];
 
-const ONNX_RUNTIME_ARCHIVE: PinnedFile = PinnedFile {
+const ONNX_RUNTIME_ARCHIVE: PinnedFile<'static> = PinnedFile {
     relative_path: ONNX_RUNTIME_ARCHIVE_NAME,
     url: "https://github.com/microsoft/onnxruntime/releases/download/v1.30.0/onnxruntime-osx-arm64-1.30.0.tgz",
     size_bytes: 42_373_116,

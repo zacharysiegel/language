@@ -9,11 +9,11 @@ use shared::AppError;
 const HASH_BUFFER_BYTES: usize = 1 << 20;
 
 /// A downloaded file whose URL names a fixed revision, so a later upstream change cannot alter it.
-pub struct PinnedFile {
-    pub relative_path: &'static str,
-    pub url: &'static str,
+pub struct PinnedFile<'a> {
+    pub relative_path: &'a str,
+    pub url: &'a str,
     pub size_bytes: u64,
-    pub sha256: &'static str,
+    pub sha256: &'a str,
 }
 
 /// The file's path under `directory`, downloaded first when it is missing or differs from its pin.

@@ -22,6 +22,7 @@ mod unlock_command;
 mod validate_command;
 mod work_pool;
 mod workspace;
+mod zonos;
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -35,6 +36,7 @@ use crate::cors_command::CorsActionKind;
 use crate::publish_command::{PublishOptions, RepositoryLocationKind};
 use crate::speech_engine::SpeechEngineKind;
 use crate::workspace::WorkspacePaths;
+use crate::zonos::zonos_voices;
 
 #[derive(Parser)]
 #[command(about = "Validates the course data, builds each course into a publication of SQLite shards and recordings, and publishes them")]
@@ -63,6 +65,8 @@ enum CommandKind {
     SetArtifactCors(SetArtifactCorsArguments),
     /// Remove the repository lease a writing command left behind when it stopped without releasing it.
     Unlock(UnlockArguments),
+    /// Encode every ZONOS voice again from its reference recording into `models/zonos/voices/`.
+    EncodeZonosVoices,
 }
 
 #[derive(Args)]
@@ -343,6 +347,11 @@ fn run(command: CommandKind) -> Result<bool, AppError> {
         },
         CommandKind::Unlock(arguments) => match arguments.target {
             UnlockTargetArgument::CloudflareR2 => unlock_command::run_unlock_cloudflare_r2(),
+        },
+        CommandKind::EncodeZonosVoices => {
+            zonos_voices::encode_every_zonos_voice(&paths.models_directory)?;
+
+            Ok(true)
         },
     }
 }
