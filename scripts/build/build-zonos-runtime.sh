@@ -52,7 +52,7 @@ git -C "${SOURCE_DIR}" submodule update --init servers/ggml/ggml third_party/zyp
 
 printf 'building the ZONOS runtime; [commit=%s directory=%s]\n' "${ZONOS_COMMIT}" "${BUILD_DIR}"
 cmake -S "${SOURCE_DIR}/servers/ggml" -B "${BUILD_DIR}" -DCMAKE_BUILD_TYPE=Release
-cmake --build "${BUILD_DIR}" --parallel --target zonos3-server spk-encoder-cli zonos3-cli
+cmake --build "${BUILD_DIR}" --parallel --target zonos3-server spk-encoder-cli
 
 printf '%s\n' "${ZONOS_COMMIT}" > "${COMMIT_PATH}"
 printf 'built the ZONOS runtime; [commit=%s directory=%s]\n' "${ZONOS_COMMIT}" "${BUILD_DIR}"
