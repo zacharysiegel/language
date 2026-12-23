@@ -8,6 +8,7 @@ mod cors_command;
 mod course_source;
 mod kokoro;
 mod model_hosting;
+mod pinned_file;
 mod publication_label;
 mod publish_command;
 mod publish_model_command;

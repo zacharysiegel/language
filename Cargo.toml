@@ -65,3 +65,7 @@ strip = true
 # Shard compression runs at brotli's highest quality, which is impractically slow unoptimized.
 [profile.dev.package.brotli]
 opt-level = 3
+
+# Every build checks the SHA-256 of gigabytes of speech model files.
+[profile.dev.package.sha2]
+opt-level = 3
