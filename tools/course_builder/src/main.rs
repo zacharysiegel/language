@@ -14,6 +14,7 @@ mod publish_command;
 mod publish_model_command;
 mod remove_course_command;
 mod remove_unused_recordings_command;
+mod sample_speech_command;
 mod secrets;
 #[cfg(test)] // a helper only tests use
 mod test_courses;
@@ -67,6 +68,26 @@ enum CommandKind {
     Unlock(UnlockArguments),
     /// Encode every ZONOS voice again from its reference recording into `models/zonos/voices/`.
     EncodeZonosVoices,
+    /// Synthesize texts with one engine into a directory, for listening to its voices.
+    SampleSpeech(SampleSpeechArguments),
+}
+
+#[derive(Args)]
+struct SampleSpeechArguments {
+    #[arg(long, value_enum)]
+    engine: SpeechEngineKind,
+
+    /// The BCP 47 tag of the texts' language.
+    #[arg(long = "language")]
+    language_tag: String,
+
+    /// The directory the recordings go to, under the engine's code.
+    #[arg(long)]
+    output: PathBuf,
+
+    /// Spoken in turn by the narrator and the speakers.
+    #[arg(required = true)]
+    texts: Vec<String>,
 }
 
 #[derive(Args)]
@@ -352,6 +373,9 @@ fn run(command: CommandKind) -> Result<bool, AppError> {
             zonos_voices::encode_every_zonos_voice(&paths.models_directory)?;
 
             Ok(true)
+        },
+        CommandKind::SampleSpeech(arguments) => {
+            sample_speech_command::run_sample_speech(&paths, arguments.engine, &arguments.language_tag, &arguments.texts, &arguments.output)
         },
     }
 }

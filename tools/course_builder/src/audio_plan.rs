@@ -27,7 +27,7 @@ impl AudioPlan {
     }
 
     /* A clip's identity is its language, persona and text only, so an unchanged sentence keeps its recordings across builds. */
-    fn clip_key_for(&mut self, language: &str, text: &str, persona: PersonaKind) -> String {
+    pub fn clip_key_for(&mut self, language: &str, text: &str, persona: PersonaKind) -> String {
         let identity: String = format!("{language}\n{}\n{text}", persona.key());
         let clip_key: String = sha256_hex(&identity)[..CLIP_KEY_HASH_CHARACTERS].to_string();
 
