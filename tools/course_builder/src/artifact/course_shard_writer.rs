@@ -615,4 +615,21 @@ mod tests {
 
         assert_eq!(unit_contents.clip_audio.len(), known_count);
     }
+
+    #[test]
+    fn a_shard_written_before_clip_recording_is_read_from_its_clip_audio_table() {
+        let directory: tempfile::TempDir = tempfile::tempdir().unwrap();
+        let unit_path: PathBuf = write_first_unit_shard(directory.path());
+        let connection: Connection = Connection::open(&unit_path).unwrap();
+        let written_count: usize = shared::course_shard::read_unit_shard(&fs::read(&unit_path).unwrap()).unwrap().clip_audio.len();
+
+        connection
+            .execute_batch("drop view clip_audio; alter table clip_recording rename to clip_audio;")
+            .unwrap();
+        connection.close().map_err(|(_, error)| error).unwrap();
+
+        let unit_contents: UnitShardContents = shared::course_shard::read_unit_shard(&fs::read(&unit_path).unwrap()).unwrap();
+
+        assert_eq!(unit_contents.clip_audio.len(), written_count);
+    }
 }
