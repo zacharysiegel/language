@@ -7,6 +7,7 @@ pub mod artifact_client;
 pub mod audio_player;
 pub mod course_data;
 pub mod courses;
+pub mod credits;
 pub mod glossary;
 pub mod grading;
 pub mod home;

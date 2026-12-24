@@ -9,6 +9,7 @@ use crate::course_data::{
 };
 use crate::audio_player::{PlaybackAnnouncement, provide_playback_store};
 use crate::courses::CoursesPage;
+use crate::credits::{CREDITS_SEGMENT, CreditsPage};
 use crate::glossary::GlossaryPage;
 use crate::grading::{GradingModelDownloadSetting, provide_grading_store};
 use crate::home::HomePage;
@@ -124,6 +125,7 @@ pub fn App() -> impl IntoView {
                 <Routes fallback=|| view! { <p class="status">"Page not found."</p> }>
                     <Route path=StaticSegment("") view=CoursesPage />
                     <Route path=StaticSegment(PRIVACY_SEGMENT) view=PrivacyPage />
+                    <Route path=StaticSegment(CREDITS_SEGMENT) view=CreditsPage />
                     <Route path=(StaticSegment(COURSE_SEGMENT), ParamSegment(COURSE_ID_PARAM)) view=HomePage />
                     <Route
                         path=(StaticSegment(COURSE_SEGMENT), ParamSegment(COURSE_ID_PARAM), StaticSegment(UNIT_SEGMENT), ParamSegment(UNIT_ID_PARAM))
@@ -267,6 +269,7 @@ fn NavigationBar() -> impl IntoView {
                     <span class="field-label">"Slow audio"</span>
                 </label>
                 <GradingModelDownloadSetting />
+                <A href=format!("/{CREDITS_SEGMENT}")>"Credits"</A>
             </div>
         </nav>
     }
