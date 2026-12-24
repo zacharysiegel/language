@@ -64,9 +64,9 @@ impl SpeechEngineKind {
     /* Changes when the synthesis pipeline alters its output, which discards the engine's existing clips. */
     pub fn pipeline_revision(self) -> u32 {
         match self {
-            SpeechEngineKind::Kokoro => 3,
-            SpeechEngineKind::MacosSay => 1,
-            SpeechEngineKind::Zonos => 1,
+            SpeechEngineKind::Kokoro => 4,
+            SpeechEngineKind::MacosSay => 2,
+            SpeechEngineKind::Zonos => 2,
         }
     }
 
