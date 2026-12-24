@@ -16,6 +16,7 @@ const OUTPUT_SAMPLE_RATE: u32 = 24_000;
 const OUTPUT_BIT_RATE: &str = "48k";
 const SAMPLE_BYTES: usize = 4;
 const ENCODING_OVERSHOOT_MARGIN_DECIBELS: f64 = 0.2;
+const ENCODING_ROUND_LIMIT: usize = 4;
 
 fn output_arguments(command: &mut Command, partial_path: &Path) {
     command
@@ -58,14 +59,18 @@ pub fn encode_samples(samples: &[f32], sample_rate: u32, destination: &Path) -> 
     let finished_samples: Vec<f32> = finished_speech(samples, sample_rate)?;
     let partial_path: PathBuf = destination.with_extension(PARTIAL_FILE_EXTENSION);
 
-    encode_into(&finished_samples, sample_rate, &partial_path)?;
+    let mut gain_decibels: f64 = 0.0;
 
-    let encoded_true_peak_excess: f64 = encoded_true_peak_excess(&partial_path)?;
+    for _ in 0..ENCODING_ROUND_LIMIT {
+        encode_into(&loudness_normalization::with_gain(&finished_samples, gain_decibels), sample_rate, &partial_path)?;
 
-    if encoded_true_peak_excess > 0.0 {
-        let quieter_samples: Vec<f32> = loudness_normalization::with_gain(&finished_samples, -(encoded_true_peak_excess + ENCODING_OVERSHOOT_MARGIN_DECIBELS));
+        let encoded_true_peak_excess: f64 = encoded_true_peak_excess(&partial_path)?;
 
-        encode_into(&quieter_samples, sample_rate, &partial_path)?;
+        if encoded_true_peak_excess <= 0.0 {
+            break;
+        }
+
+        gain_decibels -= encoded_true_peak_excess + ENCODING_OVERSHOOT_MARGIN_DECIBELS;
     }
 
     fs::rename(&partial_path, destination)?;
