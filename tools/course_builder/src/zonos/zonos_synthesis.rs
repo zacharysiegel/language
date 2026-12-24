@@ -320,7 +320,7 @@ fn judge_transcripts<'a>(pending_clips: Vec<PendingClip<'a>>, transcripts: Vec<S
     let mut rejected_clips: Vec<PendingClip> = Vec::new();
 
     for (mut clip, transcript) in pending_clips.into_iter().zip(transcripts) {
-        let comparison: TranscriptComparison = transcript_match::compare_transcript(&clip.spoken_text, &transcript, &clip.zonos.transcript_tolerance);
+        let comparison: TranscriptComparison = transcript_match::compare_transcript(&clip.spoken_text, &transcript, clip.zonos.transcript_language, &clip.zonos.transcript_tolerance);
 
         clip.last_transcript = transcript;
         clip.last_character_error_proportion = comparison.character_error_proportion;

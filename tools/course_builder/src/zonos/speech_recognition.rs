@@ -10,8 +10,6 @@ const RECOGNITION_PROGRAM: &str = "whisper-cli";
 const FILES_PER_RECOGNITION_PROCESS: usize = 300;
 const RECOGNITION_PROCESS_COUNT: usize = 2;
 const TRANSCRIPT_EXTENSION: &str = "txt";
-/* Recognition otherwise writes numbers in digits, which no spoken text contains. */
-const TOKENS_WITH_DIGITS_PATTERN: &str = ".*[0-9].*";
 
 /// The transcript of each WAV file in `wav_paths`, in order, by Whisper through whisper.cpp.
 pub fn transcribe_wav_files(model_path: &Path, recognition_language_code: &str, wav_paths: &[PathBuf]) -> Result<Vec<String>, AppError> {
@@ -69,7 +67,6 @@ fn run_recognition(model_path: &Path, recognition_language_code: &str, wav_paths
         .args(["--language", recognition_language_code])
         .args(["--no-timestamps", "--no-prints", "--output-txt"])
         .args(["--beam-size", "1", "--best-of", "1"])
-        .args(["--suppress-regex", TOKENS_WITH_DIGITS_PATTERN])
         .args(wav_paths)
         .output();
 

@@ -1,6 +1,8 @@
 pub mod run_on_trim;
 pub mod speech_recognition;
+pub mod transcript_language;
 pub mod transcript_match;
+pub mod transcript_numbers;
 pub mod wav_file;
 pub mod zonos_client;
 pub mod zonos_models;

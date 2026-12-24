@@ -2,6 +2,7 @@ use shared::AppError;
 use shared::course;
 
 use crate::speech_engine::VoiceProfile;
+use crate::zonos::transcript_language::TranscriptLanguageKind;
 use crate::zonos::transcript_match::TranscriptTolerance;
 
 /// The voices one engine has for each persona in one language.
@@ -30,6 +31,7 @@ pub struct ZonosSpeech {
     pub alignment_heads_code: &'static str,
     /// The code Whisper takes for the language.
     pub recognition_language_code: &'static str,
+    pub transcript_language: TranscriptLanguageKind,
     pub transcript_tolerance: TranscriptTolerance,
     /// Each `voice_id` names a voice of the ZONOS voice registry, and each speed is 1.0: ZONOS3-Mini speaks at the rate it chooses.
     pub voices: PersonaVoices,
@@ -88,6 +90,7 @@ pub const BRAZILIAN_PORTUGUESE: SpeechLanguage = SpeechLanguage {
         language_code: "pt_br",
         alignment_heads_code: "pt",
         recognition_language_code: "pt",
+        transcript_language: TranscriptLanguageKind::Portuguese,
         transcript_tolerance: ZONOS_TRANSCRIPT_TOLERANCE,
         voices: PersonaVoices {
             narrator: profile("pt_br_female_1", 1.0),
@@ -168,6 +171,7 @@ pub const MEXICAN_SPANISH: SpeechLanguage = SpeechLanguage {
         language_code: "es",
         alignment_heads_code: "es",
         recognition_language_code: "es",
+        transcript_language: TranscriptLanguageKind::Spanish,
         transcript_tolerance: ZONOS_TRANSCRIPT_TOLERANCE,
         voices: PersonaVoices {
             narrator: profile("es_419_female_1", 1.0),
@@ -233,6 +237,7 @@ pub const FRENCH: SpeechLanguage = SpeechLanguage {
         language_code: "fr_fr",
         alignment_heads_code: "fr",
         recognition_language_code: "fr",
+        transcript_language: TranscriptLanguageKind::French,
         transcript_tolerance: ZONOS_TRANSCRIPT_TOLERANCE,
         voices: PersonaVoices {
             narrator: profile("fr_fr_female_1", 1.0),
@@ -294,6 +299,7 @@ pub const GERMAN: SpeechLanguage = SpeechLanguage {
         language_code: "de",
         alignment_heads_code: "de",
         recognition_language_code: "de",
+        transcript_language: TranscriptLanguageKind::German,
         transcript_tolerance: ZONOS_TRANSCRIPT_TOLERANCE,
         voices: PersonaVoices {
             narrator: profile("de_de_female_1", 1.0),
@@ -355,6 +361,7 @@ pub const RUSSIAN: SpeechLanguage = SpeechLanguage {
         language_code: "ru",
         alignment_heads_code: "ru",
         recognition_language_code: "ru",
+        transcript_language: TranscriptLanguageKind::Russian,
         transcript_tolerance: ZONOS_TRANSCRIPT_TOLERANCE,
         voices: PersonaVoices {
             narrator: profile("ru_ru_female_1", 1.0),
@@ -398,6 +405,7 @@ pub const UKRAINIAN: SpeechLanguage = SpeechLanguage {
         language_code: "uk",
         alignment_heads_code: "uk",
         recognition_language_code: "uk",
+        transcript_language: TranscriptLanguageKind::Ukrainian,
         transcript_tolerance: UKRAINIAN_ZONOS_TRANSCRIPT_TOLERANCE,
         voices: PersonaVoices {
             narrator: profile("uk_ua_female_1", 1.0),
