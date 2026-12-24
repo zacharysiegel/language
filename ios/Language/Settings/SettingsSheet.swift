@@ -19,6 +19,7 @@ struct SettingsSheet: View {
                     voiceSection()
                     speedSection()
                     courseContentSection()
+                    voiceCreditsSection()
                 }
                 .padding(.spaceMd)
                 .readableWidth()
@@ -135,6 +136,37 @@ struct SettingsSheet: View {
             Text(Self.checkingMessage).font(.captionText).foregroundStyle(Color.inkMuted)
         } else if let message = courseStore.updateMessage(courseId: courseId) {
             Text(message).font(.captionText).foregroundStyle(Color.inkMuted)
+        }
+    }
+
+    private func voiceCreditsSection() -> some View {
+        VStack(alignment: .leading, spacing: .spaceSm) {
+            MicroLabel(text: "Voice credits")
+
+            ForEach(zonosVoiceAttributions(), id: \.derivationStatement) { attribution in
+                VoiceCredit(attribution: attribution)
+            }
+        }
+    }
+}
+
+private struct VoiceCredit: View {
+    let attribution: VoiceSourceAttributionRecord
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(attribution.derivationStatement).font(.captionText).foregroundStyle(Color.inkMuted)
+            creditLink(title: attribution.licenceName, address: attribution.licenceUrl)
+            creditLink(title: attribution.datasetUrl, address: attribution.datasetUrl)
+        }
+    }
+
+    @ViewBuilder
+    private func creditLink(title: String, address: String) -> some View {
+        if let url = URL(string: address) {
+            Link(destination: url) {
+                Text(title).font(.captionText).foregroundStyle(Color.accentLink)
+            }
         }
     }
 }

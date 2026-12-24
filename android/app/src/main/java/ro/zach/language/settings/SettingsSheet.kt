@@ -12,6 +12,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -19,6 +21,8 @@ import androidx.compose.ui.semantics.semantics
 import ro.zach.language.core.AudioEngineRecord
 import ro.zach.language.core.CoursePublication
 import ro.zach.language.core.SettingsRecord
+import ro.zach.language.core.VoiceSourceAttributionRecord
+import ro.zach.language.core.zonosVoiceAttributions
 import ro.zach.language.coursedata.CourseStore
 import ro.zach.language.coursedata.LocalCourseStore
 import ro.zach.language.design.ChoiceButton
@@ -35,6 +39,7 @@ import ro.zach.language.design.PendingActivity
 import ro.zach.language.design.SquareButtonPendingKind
 import ro.zach.language.design.SquareTextButton
 import ro.zach.language.design.SquareToggle
+import ro.zach.language.design.TextLink
 import ro.zach.language.design.pendingAccessibility
 import ro.zach.language.design.readableWidth
 import ro.zach.language.design.rememberPendingActivity
@@ -43,6 +48,7 @@ import ro.zach.language.progressdata.ProgressStore
 
 const val UPDATE_CHECKING_MESSAGE: String = "Checking for updated course content…"
 const val UPDATE_CHECK_MESSAGE_TEST_TAG: String = "update-check-message"
+const val VOICE_CREDITS_TEST_TAG: String = "voice-credits"
 private const val UPDATE_CHECKING_STATE_DESCRIPTION: String = "Checking"
 
 /** The settings page's content; `courseId` is the course open behind it. */
@@ -60,6 +66,8 @@ fun SettingsSheet(courseId: String?, modifier: Modifier = Modifier) {
             if (courseId != null) {
                 CourseContentSection(courseId)
             }
+
+            VoiceCreditsSection()
         }
     }
 }
@@ -177,6 +185,28 @@ private fun CourseContentSection(courseId: String) {
 
 private fun publicationSourceText(publication: CoursePublication): String {
     return if (publication.isEmbedded()) "Embedded" else "Downloaded from ${publication.repositoryBaseUrl()}"
+}
+
+@Composable
+private fun VoiceCreditsSection() {
+    Column(modifier = Modifier.testTag(VOICE_CREDITS_TEST_TAG), verticalArrangement = Arrangement.spacedBy(LanguageSpacing.spaceSm)) {
+        MicroLabel(text = "Voice credits")
+
+        for (attribution in zonosVoiceAttributions()) {
+            VoiceCredit(attribution)
+        }
+    }
+}
+
+@Composable
+private fun VoiceCredit(attribution: VoiceSourceAttributionRecord) {
+    val uriHandler: UriHandler = LocalUriHandler.current
+
+    Column(verticalArrangement = Arrangement.spacedBy(LanguageSpacing.spaceXs)) {
+        LanguageText(text = attribution.derivationStatement, style = LanguageType.captionText, color = LanguageColors.inkMuted)
+        TextLink(text = attribution.licenceName, onClick = { uriHandler.openUri(attribution.licenceUrl) })
+        TextLink(text = attribution.datasetUrl, onClick = { uriHandler.openUri(attribution.datasetUrl) })
+    }
 }
 
 @Composable

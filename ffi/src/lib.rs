@@ -14,6 +14,7 @@ pub mod practice_functions;
 pub mod progress_book;
 pub mod recording_cache;
 pub mod unit_item_label;
+pub mod voice_source_attribution;
 
 // writes to logcat through Android's liblog, which other targets lack
 #[cfg(target_os = "android")]
@@ -27,3 +28,4 @@ pub use practice_functions::*;
 pub use progress_book::*;
 pub use recording_cache::*;
 pub use unit_item_label::*;
+pub use voice_source_attribution::*;

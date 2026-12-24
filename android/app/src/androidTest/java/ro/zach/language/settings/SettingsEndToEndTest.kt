@@ -10,6 +10,7 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.AnnotatedString
@@ -21,6 +22,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import ro.zach.language.coursedata.CONTENT_UP_TO_DATE_MESSAGE
+import ro.zach.language.core.VoiceSourceAttributionRecord
+import ro.zach.language.core.zonosVoiceAttributions
 import ro.zach.language.coursedata.SERVER_UNREACHABLE_MESSAGE
 import ro.zach.language.testsupport.CourseAppDriver
 import ro.zach.language.testsupport.CourseData
@@ -82,6 +85,20 @@ class SettingsEndToEndTest {
         checkForUpdatedContent()
         composeRule.waitUntil(UPDATE_CHECK_TIMEOUT_MILLISECONDS) { updateCheckMessage() == CONTENT_UP_TO_DATE_MESSAGE }
         driver.saveScreenshot("25-settings-update-check-up-to-date")
+    }
+
+    @Test
+    fun voiceCredits_showEachZonosVoiceSourceWithItsLicenceAndLink() {
+        openTheSettings()
+        composeRule.onNodeWithTag(VOICE_CREDITS_TEST_TAG).performScrollTo()
+
+        for (attribution: VoiceSourceAttributionRecord in zonosVoiceAttributions()) {
+            composeRule.onNodeWithText(attribution.derivationStatement).assertExists()
+            composeRule.onNodeWithText(attribution.licenceName).assertExists()
+            composeRule.onNodeWithText(attribution.datasetUrl).assertExists()
+        }
+
+        driver.saveScreenshot("30-settings-voice-credits")
     }
 
     private fun openTheSettings() {
