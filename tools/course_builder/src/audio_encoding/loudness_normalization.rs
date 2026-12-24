@@ -85,7 +85,7 @@ fn within_true_peak_ceiling(mut output: Vec<f32>, sample_rate: u32) -> Result<Ve
     Ok(output)
 }
 
-/* A gain envelope never above the gain each sample needs to stay under the ceiling: the minimum over a lookahead window, averaged over half of it, then released slowly. */
+/* The gain envelope is never above the gain any sample needs to stay under the ceiling. */
 fn limited(samples: &[f32], gain: f32, ceiling: f32, sample_rate: u32) -> Vec<f32> {
     let amplified_samples: Vec<f32> = samples.iter().map(|sample| sample * gain).collect();
     let required_gains: Vec<f32> = amplified_samples
