@@ -11,5 +11,6 @@ pub mod practice;
 pub mod progress;
 pub mod review;
 pub mod sqlite;
+pub mod voice_source;
 
 pub use error::{AppError, AppErrorStatic};

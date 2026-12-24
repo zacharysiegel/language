@@ -14,7 +14,7 @@ use crate::zonos::zonos_models::{self, SpeakerEncoderFiles};
 static VOICE_REGISTRY: LazyLock<ZonosVoiceRegistrySerial> =
     LazyLock::new(|| serde_json::from_str(VOICE_REGISTRY_JSON).expect("the committed ZONOS voice registry parses"));
 
-const VOICE_REGISTRY_JSON: &str = include_str!("zonos_voices.json");
+const VOICE_REGISTRY_JSON: &str = shared::voice_source::ZONOS_VOICE_SOURCES_JSON;
 const VOICES_DIRECTORY: &str = "zonos/voices";
 const REFERENCE_ARCHIVES_DIRECTORY: &str = "zonos/reference_archives";
 const EXTRACTION_DIRECTORY_NAME: &str = ".extraction";
