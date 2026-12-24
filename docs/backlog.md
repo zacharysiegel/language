@@ -18,9 +18,12 @@ Known gaps, recorded when found.
 ## Courses
 
 - Ukrainian has no male macOS voice: Apple offers only Lesya, so in the macOS recordings the Ukrainian male speakers use Lesya (Enhanced).
-- Kokoro has no voices for French, German, Russian or Ukrainian, and the Auto voice setting prefers Kokoro and falls back to macOS, so Auto never plays the zonos recordings and those courses play macOS voices under Auto. Auto needs a per-language engine preference.
 - ZONOS3-Mini cannot take stress: its pronunciation groups have no stress symbol (Zyphra drops stress marks in training), and Russian IPA written with reduced unstressed vowels did not shift stress consistently in a test. Russian and Ukrainian zonos clips therefore stress words as the model guesses. In the same test, plain text keeping its U+0301 marks moved the measured prominence the expected way in 5 of 7 measurable pairs; a listening test should decide whether zonos text keeps the marks.
-- The ZONOS voices are FLEURS-R readers (CC BY 4.0), and the apps show no attribution for them; add it to an about or credits screen. FLEURS-R labels its Spanish only as Latin American, so the Mexican Spanish course's zonos voices are not confirmed Mexican. Spanish and Ukrainian have two zonos speakers of each gender.
+- FLEURS-R labels its Spanish only as Latin American, so the Mexican Spanish course's zonos voices are not confirmed Mexican. Spanish and Ukrainian have two zonos speakers of each gender.
+- The zonos recognition check passes errors Whisper's language model repairs: an inserted vowel (uk "бджола́" heard as "Боджола", under the 0.34 short-text tolerance), a wrong ending ("мяса" for "м’я́со"), a year missing "hundert" that Whisper writes as "1989". A second recognizer with no language model (wav2vec2 CTC) heard most of these in the speech engine evaluation.
+- Only zonos clips are checked by speech recognition; wrong words in Kokoro and macOS `say` clips ship unseen.
+- A clip that no zonos voice speaks recognizably plays another engine's recording, so a dialogue line can change engine and voice.
+- `speech_language.rs` still lists the Kokoro speed variants and the macOS Eloquence voices the speech engine evaluation recommends dropping.
 - Only Brazilian Portuguese taught in English has a grader prompt (`shared::grading::GraderPromptKind`), so the courses in Mexican Spanish, French, German, Russian and Ukrainian cannot have open responses.
 
 ## Hosting
