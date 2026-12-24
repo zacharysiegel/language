@@ -68,7 +68,7 @@ fun SettingsSheet(courseId: String?, modifier: Modifier = Modifier) {
 private data class VoiceOption(val identifier: String, val title: String, val detail: String, val engine: AudioEngineRecord)
 
 private val voiceOptions: List<VoiceOption> = listOf(
-    VoiceOption(identifier = "auto", title = "Auto", detail = "The macOS voice for one- and two-word clips, the Kokoro voice for longer ones", engine = AudioEngineRecord.AUTO),
+    VoiceOption(identifier = "auto", title = "Auto", detail = "The Zonos voices; for a clip they lack, the macOS voice for one- and two-word clips and the Kokoro voice for longer ones", engine = AudioEngineRecord.AUTO),
     VoiceOption(identifier = "kokoro", title = "Neural (Kokoro)", detail = "Every clip in the Kokoro neural voice", engine = AudioEngineRecord.KOKORO),
     VoiceOption(identifier = "macos_say", title = "macOS", detail = "Every clip in the macOS voices", engine = AudioEngineRecord.MACOS_SAY),
     VoiceOption(identifier = "zonos", title = "Neural (Zonos)", detail = "Every clip in the Zonos neural voices", engine = AudioEngineRecord.ZONOS),

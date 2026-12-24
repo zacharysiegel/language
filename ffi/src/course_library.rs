@@ -15,7 +15,7 @@ use shared::course::{CourseOutline, Dialogue, Exercise, GrammarNote, Reading, Sp
 use shared::course_shard::{self, ClipAudioEntry, CourseShardContents, UnitShardContents, VoiceEngineKind};
 use shared::filesystem;
 use shared::http::{DirectoryFetch, HttpFetch, ReqwestHttpFetch};
-use shared::progress::{AudioEngineKind, VoiceChoiceKind};
+use shared::progress::{AudioEngineKind, VoiceChoiceKind, VoiceEnginePreference};
 use shared::{AppError, AppErrorStatic};
 
 use crate::course_records::{CourseOutlineRecord, CourseSummaryRecord, UnitLessonRecord, UnitTabRecord};
@@ -164,8 +164,8 @@ impl CourseLibrary {
         Ok(self.open_embedded_course_publication(&course_id).await?)
     }
 
-    /// A local file holding the clip's recording from the set `engine` picks for `spoken_text` and `voice_choice`, else from
-    /// any set, downloaded and verified on first use; `None` when no loaded shard names a recording of the clip.
+    /// A local file holding the clip's recording from the first recorded set of those `engine` prefers for `spoken_text` and
+    /// `voice_choice`, downloaded and verified on first use; `None` when no loaded shard names a recording of the clip.
     pub async fn recording_path(
         &self,
         clip_key: String,
@@ -174,9 +174,9 @@ impl CourseLibrary {
         voice_choice: VoiceChoiceRecord,
     ) -> Result<Option<String>, CoreError> {
         let voice_choice: VoiceChoiceKind = voice_choice.into();
-        let preferred_engine: VoiceEngineKind = AudioEngineKind::from(engine).voice_engine_for_clip(&spoken_text, &voice_choice);
+        let preference: VoiceEnginePreference = AudioEngineKind::from(engine).voice_engine_preference_for_clip(&spoken_text, &voice_choice);
 
-        Ok(self.find_recording(&self.http_fetch, &clip_key, preferred_engine).await?)
+        Ok(self.find_recording(&self.http_fetch, &clip_key, &preference).await?)
     }
 }
 
@@ -472,23 +472,19 @@ impl CourseLibrary {
         }
     }
 
-    /* The preferred voice's recording, else any other voice's, so a clip one engine lacks still plays a recording. */
-    fn clip_recording_for(&self, clip_key: &str, preferred_engine: VoiceEngineKind) -> Option<ClipRecording> {
+    fn clip_recording_for(&self, clip_key: &str, preference: &VoiceEnginePreference) -> Option<ClipRecording> {
         let recordings_by_engine: Ref<'_, String, BTreeMap<VoiceEngineKind, ClipRecording>> = self.clip_recordings.get(clip_key)?;
 
-        recordings_by_engine
-            .get(&preferred_engine)
-            .or_else(|| recordings_by_engine.values().next())
-            .cloned()
+        preference.first_recorded(&recordings_by_engine).cloned()
     }
 
     pub(crate) async fn find_recording(
         &self,
         http_fetch: &impl HttpFetch,
         clip_key: &str,
-        preferred_engine: VoiceEngineKind,
+        preference: &VoiceEnginePreference,
     ) -> Result<Option<String>, AppErrorStatic> {
-        let Some(recording) = self.clip_recording_for(clip_key, preferred_engine)
+        let Some(recording) = self.clip_recording_for(clip_key, preference)
         else {
             return Ok(None);
         };
@@ -508,7 +504,7 @@ impl CourseLibrary {
     ) -> RecordingPrefetchSummary {
         let recordings: Vec<ClipRecording> = clips
             .iter()
-            .filter_map(|clip| self.clip_recording_for(&clip.clip_key, engine.voice_engine_for_clip(&clip.spoken_text, &clip.voice_choice)))
+            .filter_map(|clip| self.clip_recording_for(&clip.clip_key, &engine.voice_engine_preference_for_clip(&clip.spoken_text, &clip.voice_choice)))
             .collect();
 
         self.recording_cache.prefetch(http_fetch, recordings, cancellation).await
@@ -1208,8 +1204,10 @@ mod tests {
             &repository.display().to_string(),
         );
 
-        let found: Option<String> = library.find_recording(&DirectoryFetch, "clip", VoiceEngineKind::MacosSay).await.unwrap();
-        let unregistered: Option<String> = library.find_recording(&DirectoryFetch, "other", VoiceEngineKind::Kokoro).await.unwrap();
+        let preference: VoiceEnginePreference = AudioEngineKind::MacosSay.voice_engine_preference_for_clip("Oi!", &VoiceChoiceKind::OwnText);
+
+        let found: Option<String> = library.find_recording(&DirectoryFetch, "clip", &preference).await.unwrap();
+        let unregistered: Option<String> = library.find_recording(&DirectoryFetch, "other", &preference).await.unwrap();
 
         assert_eq!(fs::read(found.unwrap()).unwrap(), recording_bytes.to_vec());
         assert_eq!(unregistered, None);

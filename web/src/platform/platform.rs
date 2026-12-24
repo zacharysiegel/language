@@ -35,6 +35,7 @@ mod browser {
     use shared::artifact::{self, fetch};
     use shared::course;
     use shared::course_shard::VoiceEngineKind;
+    use shared::progress::VoiceEnginePreference;
     use web_sys::{Blob, HtmlAudioElement, SpeechSynthesisUtterance, Storage, Url};
 
     use super::*;
@@ -209,15 +210,12 @@ mod browser {
 
     /// The URL the clip plays from when `engine` is selected; `None` when the browser's voice speaks it.
     pub fn recording_url(clip_key: &str, spoken_text: &str, voice_choice: &VoiceChoiceKind, engine: AudioEngineKind) -> Option<String> {
-        let preferred_engine: VoiceEngineKind = engine.voice_engine_for_clip(spoken_text, voice_choice);
+        let preference: VoiceEnginePreference = engine.voice_engine_preference_for_clip(spoken_text, voice_choice);
 
         CLIP_RECORDINGS.with(|registry| {
             let registry = registry.borrow();
             let recording_by_engine: &BTreeMap<VoiceEngineKind, ClipRecording> = registry.get(clip_key)?;
-            // The chosen voice's recording, else any other voice's, so a clip one engine lacks still plays a recording.
-            let clip_recording: &ClipRecording = recording_by_engine
-                .get(&preferred_engine)
-                .or_else(|| recording_by_engine.values().next())?;
+            let clip_recording: &ClipRecording = preference.first_recorded(recording_by_engine)?;
 
             Some(fetch::join_url(&clip_recording.audio_base_url, &artifact::audio_key(&clip_recording.audio_sha256)))
         })

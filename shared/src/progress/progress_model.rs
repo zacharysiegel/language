@@ -17,7 +17,8 @@ pub enum ReviewDirectionKind {
     Mixed,
 }
 
-/// Which recorded voice set plays. `Auto` uses the macOS voice for one- and two-word clips and the Kokoro voice for longer ones.
+/// Which recorded voice set plays. `Auto` uses the Zonos voice, and for a clip without a Zonos recording the macOS voice for one- and
+/// two-word clips and the Kokoro voice for longer ones.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum AudioEngineKind {
@@ -43,31 +44,25 @@ impl AudioEngineKind {
         std::iter::once(AudioEngineKind::Auto).chain(recorded_choices).collect()
     }
 
-    pub fn voice_engine_for(self, text: &str) -> VoiceEngineKind {
-        self.voice_engine_for_longest_text(word_count(text))
+    /// Every engine for the clip, most preferred first and the rest in `VoiceEngineKind::ALL` order; every line of a dialogue gets
+    /// the same order.
+    pub fn voice_engine_preference_for_clip(self, spoken_text: &str, voice_choice: &VoiceChoiceKind) -> VoiceEnginePreference {
+        let mut engines_in_order: Vec<VoiceEngineKind> = self.preferred_voice_engines(longest_word_count(spoken_text, voice_choice));
+        let unpreferred_engines: Vec<VoiceEngineKind> =
+            VoiceEngineKind::ALL.into_iter().filter(|engine| !engines_in_order.contains(engine)).collect();
+
+        engines_in_order.extend(unpreferred_engines);
+
+        VoiceEnginePreference { engines_in_order }
     }
 
-    /// One recording set for every line of a dialogue; `Auto` picks the neural set when any line is longer than a short clip.
-    pub fn voice_engine_for_dialogue<'a>(self, line_texts: impl IntoIterator<Item = &'a str>) -> VoiceEngineKind {
-        let longest_line_word_count: usize = line_texts.into_iter().map(word_count).max().unwrap_or(0);
-
-        self.voice_engine_for_longest_text(longest_line_word_count)
-    }
-
-    pub fn voice_engine_for_clip(self, spoken_text: &str, voice_choice: &VoiceChoiceKind) -> VoiceEngineKind {
-        match voice_choice {
-            VoiceChoiceKind::OwnText => self.voice_engine_for(spoken_text),
-            VoiceChoiceKind::WholeDialogue { line_texts } => self.voice_engine_for_dialogue(line_texts.iter().map(String::as_str)),
-        }
-    }
-
-    fn voice_engine_for_longest_text(self, longest_word_count: usize) -> VoiceEngineKind {
+    fn preferred_voice_engines(self, longest_word_count: usize) -> Vec<VoiceEngineKind> {
         match self {
-            AudioEngineKind::Kokoro => VoiceEngineKind::Kokoro,
-            AudioEngineKind::MacosSay => VoiceEngineKind::MacosSay,
-            AudioEngineKind::Zonos => VoiceEngineKind::Zonos,
-            AudioEngineKind::Auto if longest_word_count <= AUTO_SHORT_CLIP_WORD_LIMIT => VoiceEngineKind::MacosSay,
-            AudioEngineKind::Auto => VoiceEngineKind::Kokoro,
+            AudioEngineKind::Kokoro => vec![VoiceEngineKind::Kokoro],
+            AudioEngineKind::MacosSay => vec![VoiceEngineKind::MacosSay],
+            AudioEngineKind::Zonos => vec![VoiceEngineKind::Zonos],
+            AudioEngineKind::Auto if longest_word_count <= AUTO_SHORT_CLIP_WORD_LIMIT => vec![VoiceEngineKind::Zonos, VoiceEngineKind::MacosSay],
+            AudioEngineKind::Auto => vec![VoiceEngineKind::Zonos, VoiceEngineKind::Kokoro],
         }
     }
 }
@@ -79,6 +74,26 @@ impl From<VoiceEngineKind> for AudioEngineKind {
             VoiceEngineKind::MacosSay => AudioEngineKind::MacosSay,
             VoiceEngineKind::Zonos => AudioEngineKind::Zonos,
         }
+    }
+}
+
+/// The engines whose recordings a clip plays from, most preferred first.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct VoiceEnginePreference {
+    engines_in_order: Vec<VoiceEngineKind>,
+}
+
+impl VoiceEnginePreference {
+    /// The recording of the most preferred engine that has one.
+    pub fn first_recorded<'a, Recording>(&self, recordings_by_engine: &'a BTreeMap<VoiceEngineKind, Recording>) -> Option<&'a Recording> {
+        self.engines_in_order.iter().find_map(|engine| recordings_by_engine.get(engine))
+    }
+}
+
+fn longest_word_count(spoken_text: &str, voice_choice: &VoiceChoiceKind) -> usize {
+    match voice_choice {
+        VoiceChoiceKind::OwnText => word_count(spoken_text),
+        VoiceChoiceKind::WholeDialogue { line_texts } => line_texts.iter().map(|line_text| word_count(line_text)).max().unwrap_or(0),
     }
 }
 
@@ -1083,35 +1098,71 @@ mod tests {
         assert_eq!(progress.course_progress(COURSE_ID).unit_progress("u").status, UnitStatusKind::Completed);
     }
 
-    #[test]
-    fn auto_engine_uses_the_macos_voice_for_short_clips_only() {
-        assert_eq!(AudioEngineKind::Auto.voice_engine_for("o pé"), VoiceEngineKind::MacosSay);
-        assert_eq!(AudioEngineKind::Auto.voice_engine_for("Oi, tudo bem?"), VoiceEngineKind::Kokoro);
-        assert_eq!(AudioEngineKind::Kokoro.voice_engine_for("o"), VoiceEngineKind::Kokoro);
-        assert_eq!(AudioEngineKind::MacosSay.voice_engine_for("Eu moro aqui agora."), VoiceEngineKind::MacosSay);
-        assert_eq!(AudioEngineKind::Zonos.voice_engine_for("o"), VoiceEngineKind::Zonos);
+    fn recorded_engine(engine: AudioEngineKind, spoken_text: &str, voice_choice: &VoiceChoiceKind, recorded_engines: &[VoiceEngineKind]) -> VoiceEngineKind {
+        let recordings_by_engine: BTreeMap<VoiceEngineKind, VoiceEngineKind> = recorded_engines.iter().map(|engine| (*engine, *engine)).collect();
+        let preference: VoiceEnginePreference = engine.voice_engine_preference_for_clip(spoken_text, voice_choice);
+
+        *preference.first_recorded(&recordings_by_engine).unwrap()
+    }
+
+    fn whole_dialogue(line_texts: &[&str]) -> VoiceChoiceKind {
+        VoiceChoiceKind::WholeDialogue {
+            line_texts: line_texts.iter().map(|line_text| line_text.to_string()).collect(),
+        }
     }
 
     #[test]
-    fn auto_engine_uses_the_neural_voice_for_a_whole_dialogue_with_any_long_line() {
-        let line_texts: [&str; 3] = ["Oi!", "Oi, tudo bem?", "Tudo."];
+    fn auto_engine_plays_the_zonos_recording_of_a_short_or_a_long_clip() {
+        let every_engine: [VoiceEngineKind; 3] = VoiceEngineKind::ALL;
 
-        assert_eq!(AudioEngineKind::Auto.voice_engine_for_dialogue(line_texts), VoiceEngineKind::Kokoro);
+        assert_eq!(recorded_engine(AudioEngineKind::Auto, "o pé", &VoiceChoiceKind::OwnText, &every_engine), VoiceEngineKind::Zonos);
+        assert_eq!(recorded_engine(AudioEngineKind::Auto, "Oi, tudo bem?", &VoiceChoiceKind::OwnText, &every_engine), VoiceEngineKind::Zonos);
     }
 
     #[test]
-    fn auto_engine_uses_the_macos_voice_for_a_whole_dialogue_of_short_lines() {
-        let line_texts: [&str; 3] = ["Oi!", "Tudo bem?", "Tudo."];
+    fn auto_engine_without_a_zonos_recording_uses_the_macos_voice_for_short_clips_only() {
+        let without_zonos: [VoiceEngineKind; 2] = [VoiceEngineKind::Kokoro, VoiceEngineKind::MacosSay];
 
-        assert_eq!(AudioEngineKind::Auto.voice_engine_for_dialogue(line_texts), VoiceEngineKind::MacosSay);
+        assert_eq!(recorded_engine(AudioEngineKind::Auto, "o pé", &VoiceChoiceKind::OwnText, &without_zonos), VoiceEngineKind::MacosSay);
+        assert_eq!(recorded_engine(AudioEngineKind::Auto, "Oi, tudo bem?", &VoiceChoiceKind::OwnText, &without_zonos), VoiceEngineKind::Kokoro);
     }
 
     #[test]
-    fn explicit_engine_is_kept_for_a_whole_dialogue() {
-        let line_texts: [&str; 2] = ["Oi!", "Eu moro aqui agora."];
+    fn auto_engine_without_a_zonos_recording_uses_the_neural_voice_for_a_whole_dialogue_with_any_long_line() {
+        let without_zonos: [VoiceEngineKind; 2] = [VoiceEngineKind::Kokoro, VoiceEngineKind::MacosSay];
+        let dialogue: VoiceChoiceKind = whole_dialogue(&["Oi!", "Oi, tudo bem?", "Tudo."]);
 
-        assert_eq!(AudioEngineKind::Kokoro.voice_engine_for_dialogue(line_texts), VoiceEngineKind::Kokoro);
-        assert_eq!(AudioEngineKind::MacosSay.voice_engine_for_dialogue(line_texts), VoiceEngineKind::MacosSay);
+        assert_eq!(recorded_engine(AudioEngineKind::Auto, "Oi!", &dialogue, &without_zonos), VoiceEngineKind::Kokoro);
+    }
+
+    #[test]
+    fn auto_engine_without_a_zonos_recording_uses_the_macos_voice_for_a_whole_dialogue_of_short_lines() {
+        let without_zonos: [VoiceEngineKind; 2] = [VoiceEngineKind::Kokoro, VoiceEngineKind::MacosSay];
+        let dialogue: VoiceChoiceKind = whole_dialogue(&["Oi!", "Tudo bem?", "Tudo."]);
+
+        assert_eq!(recorded_engine(AudioEngineKind::Auto, "Tudo bem?", &dialogue, &without_zonos), VoiceEngineKind::MacosSay);
+    }
+
+    #[test]
+    fn auto_engine_without_a_preferred_recording_uses_the_first_recorded_engine() {
+        assert_eq!(recorded_engine(AudioEngineKind::Auto, "o pé", &VoiceChoiceKind::OwnText, &[VoiceEngineKind::Kokoro]), VoiceEngineKind::Kokoro);
+    }
+
+    #[test]
+    fn explicit_engine_is_kept_for_any_clip_it_recorded() {
+        let every_engine: [VoiceEngineKind; 3] = VoiceEngineKind::ALL;
+        let dialogue: VoiceChoiceKind = whole_dialogue(&["Oi!", "Eu moro aqui agora."]);
+
+        assert_eq!(recorded_engine(AudioEngineKind::Kokoro, "o", &VoiceChoiceKind::OwnText, &every_engine), VoiceEngineKind::Kokoro);
+        assert_eq!(recorded_engine(AudioEngineKind::MacosSay, "Oi!", &dialogue, &every_engine), VoiceEngineKind::MacosSay);
+        assert_eq!(recorded_engine(AudioEngineKind::Zonos, "o", &VoiceChoiceKind::OwnText, &every_engine), VoiceEngineKind::Zonos);
+    }
+
+    #[test]
+    fn explicit_engine_without_a_recording_uses_the_first_recorded_engine() {
+        let without_zonos: [VoiceEngineKind; 2] = [VoiceEngineKind::Kokoro, VoiceEngineKind::MacosSay];
+
+        assert_eq!(recorded_engine(AudioEngineKind::Zonos, "o", &VoiceChoiceKind::OwnText, &without_zonos), VoiceEngineKind::Kokoro);
     }
 
     #[test]
@@ -1123,16 +1174,6 @@ mod tests {
             vec![AudioEngineKind::Auto, AudioEngineKind::Kokoro, AudioEngineKind::MacosSay],
         );
         assert!(AudioEngineKind::choices_for_course(&[VoiceEngineKind::MacosSay]).is_empty());
-    }
-
-    #[test]
-    fn voice_engine_for_clip_follows_its_dialogue_or_its_own_text() {
-        let whole_dialogue: VoiceChoiceKind = VoiceChoiceKind::WholeDialogue {
-            line_texts: vec!["Oi!".to_string(), "Eu moro aqui agora.".to_string()],
-        };
-
-        assert_eq!(AudioEngineKind::Auto.voice_engine_for_clip("Oi!", &whole_dialogue), VoiceEngineKind::Kokoro);
-        assert_eq!(AudioEngineKind::Auto.voice_engine_for_clip("Oi!", &VoiceChoiceKind::OwnText), VoiceEngineKind::MacosSay);
     }
 
     #[test]
