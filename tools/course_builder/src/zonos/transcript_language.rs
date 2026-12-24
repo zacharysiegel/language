@@ -183,6 +183,13 @@ const UKRAINIAN_LETTER_NAMES: &[LetterNameKind] = &[
     LetterNameKind::Phrase("мякий", "знак", "ь"),
 ];
 
+/* A letter that is also a word ("в", "y") is compared as the letter, so the word is not lengthened to the letter's name. */
+const PORTUGUESE_ONE_LETTER_WORDS: &[&str] = &["a", "e", "o"];
+const SPANISH_ONE_LETTER_WORDS: &[&str] = &["y", "a", "e", "o", "u"];
+const FRENCH_ONE_LETTER_WORDS: &[&str] = &["a", "y"];
+const RUSSIAN_ONE_LETTER_WORDS: &[&str] = &["в", "к", "с", "у", "о", "и", "а", "я"];
+const UKRAINIAN_ONE_LETTER_WORDS: &[&str] = &["в", "й", "з", "у", "і", "а", "о", "я"];
+
 /* Whisper writes an ordinal number as digits and an ending ("1er", "19-м"), the course text as a word. */
 const PORTUGUESE_ORDINAL_ENDINGS: &[&str] = &["o", "a", "os", "as", "º", "ª"];
 const SPANISH_ORDINAL_ENDINGS: &[&str] = &["o", "a", "er", "os", "as", "º", "ª"];
@@ -221,6 +228,17 @@ impl TranscriptLanguageKind {
             TranscriptLanguageKind::German => GERMAN_LETTER_NAMES,
             TranscriptLanguageKind::Russian => RUSSIAN_LETTER_NAMES,
             TranscriptLanguageKind::Ukrainian => UKRAINIAN_LETTER_NAMES,
+        }
+    }
+
+    pub fn one_letter_words(self) -> &'static [&'static str] {
+        match self {
+            TranscriptLanguageKind::Portuguese => PORTUGUESE_ONE_LETTER_WORDS,
+            TranscriptLanguageKind::Spanish => SPANISH_ONE_LETTER_WORDS,
+            TranscriptLanguageKind::French => FRENCH_ONE_LETTER_WORDS,
+            TranscriptLanguageKind::German => &[],
+            TranscriptLanguageKind::Russian => RUSSIAN_ONE_LETTER_WORDS,
+            TranscriptLanguageKind::Ukrainian => UKRAINIAN_ONE_LETTER_WORDS,
         }
     }
 

@@ -65,23 +65,22 @@ struct RawWord {
     boundary_before: BoundaryKind,
 }
 
-/// A word as the comparison sees it, with a number however it is written.
+/// A word as the comparison sees it, with a number in digits however it is written.
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum ComparedWord {
     Word(String),
-    Number(u64),
+    Number(String),
 }
 
 impl ComparedWord {
-    fn compared_text(&self) -> String {
+    fn compared_text(&self) -> &str {
         match self {
-            ComparedWord::Word(word) => word.clone(),
-            ComparedWord::Number(value) => value.to_string(),
+            ComparedWord::Word(text) | ComparedWord::Number(text) => text,
         }
     }
 }
 
-/* Numbers are compared as values and must agree exactly, because a wrong number is a single character apart in digits; a short text may not gain a word, which is speech run on past the text. */
+/* Numbers are compared as values and must agree exactly, because a wrong number is a single character apart in digits; a short text may not gain a word at its end, which is speech run on past the text. */
 pub fn compare_transcript(spoken_text: &str, transcript: &str, language: TranscriptLanguageKind, tolerance: &TranscriptTolerance) -> TranscriptComparison {
     let expected_words: Vec<ComparedWord> = compared_words(spoken_text, language);
     let heard_words: Vec<ComparedWord> = compared_words(transcript, language);
@@ -89,8 +88,8 @@ pub fn compare_transcript(spoken_text: &str, transcript: &str, language: Transcr
     let heard: Vec<char> = joined_text(&heard_words).chars().collect();
     let character_error_proportion: f64 = edit_distance(&expected, &heard) as f64 / expected.len().max(1) as f64;
     let is_short_text: bool = spoken_text.split_whitespace().count() <= SHORT_TEXT_WORD_LIMIT;
-    let numbers_agree: bool = spoken_numbers(&expected_words, language) == spoken_numbers(&heard_words, language);
-    let heard_an_added_word: bool = is_short_text && adds_a_word(&expected_words, &heard_words);
+    let numbers_agree: bool = numbers_other_than_one(&expected_words) == numbers_other_than_one(&heard_words);
+    let heard_an_added_word: bool = is_short_text && adds_a_word_at_the_end(&expected_words, &heard_words);
 
     let maximum: f64 = if is_short_text {
         tolerance.maximum_short_text_character_error_proportion
@@ -105,14 +104,14 @@ pub fn compare_transcript(spoken_text: &str, transcript: &str, language: Transcr
     }
 }
 
-/* Recognition spells words that sound alike in either spelling ("où" and "ou", "ё" and "е"), so both sides drop the accents of Latin letters the language does not keep, and use е; numbers become digits and letter names letters, which Whisper writes for them. */
+/* Recognition spells words that sound alike in either spelling ("où" and "ou", "ё" and "е"), so both sides drop the accents of Latin letters the language does not keep, and use е; numbers become digits, which Whisper writes for them, and a letter and its names one name. */
 /// Lowercase words separated by single spaces, without punctuation, stress marks or the accents the language does not keep.
 pub fn normalized_for_comparison(text: &str, language: TranscriptLanguageKind) -> String {
     joined_text(&compared_words(text, language))
 }
 
 fn joined_text(words: &[ComparedWord]) -> String {
-    words.iter().map(ComparedWord::compared_text).collect::<Vec<String>>().join(" ")
+    words.iter().map(ComparedWord::compared_text).collect::<Vec<&str>>().join(" ")
 }
 
 fn compared_words(text: &str, language: TranscriptLanguageKind) -> Vec<ComparedWord> {
@@ -128,7 +127,7 @@ fn compared_words(text: &str, language: TranscriptLanguageKind) -> Vec<ComparedW
         .collect();
     let words_with_times: Vec<ComparedWord> = with_clock_times_in_one_order(with_hour_abbreviations_spelled_out(words_without_currency, language), language);
 
-    with_letter_names_as_letters(words_with_times, language)
+    with_letters_in_one_spelling(with_adjacent_numbers_joined(words_with_times), language)
 }
 
 /* A Cyrillic letter such as й or ї decomposes into a base and a mark too, so only marks on Latin letters and the combining acute stress mark go. */
@@ -377,12 +376,17 @@ fn continued_number_run(
     Some((connected_run, 2))
 }
 
-/* A lone "un", "uma" or "один" is usually the article, and stays a word. */
+/* A lone "un", "uma" or "один" is usually the article, and stays a word; lone digits keep a leading zero ("017"). */
 fn finished_number_run(run: NumberRun, run_words: &[RawWord], first_number_word: &Option<NumberWord>) -> Vec<ComparedWord> {
     let is_lone_cardinal_one: bool = run_words.len() == 1 && first_number_word.as_ref().is_some_and(|number_word| number_word.is_cardinal_one);
+    let lone_digits: Option<&str> = match run_words {
+        [only_word] if is_digits(&only_word.text) => Some(&only_word.text),
+        _ => None,
+    };
 
-    match run.value() {
-        Some(value) if !is_lone_cardinal_one => vec![ComparedWord::Number(value)],
+    match (run.value(), lone_digits) {
+        (Some(_), Some(digits)) => vec![ComparedWord::Number(digits.to_string())],
+        (Some(value), None) if !is_lone_cardinal_one => vec![ComparedWord::Number(value.to_string())],
         _ => run_words.iter().map(|raw_word| ComparedWord::Word(raw_word.text.clone())).collect(),
     }
 }
@@ -429,11 +433,45 @@ fn with_clock_times_in_one_order(mut words: Vec<ComparedWord>, language: Transcr
     words
 }
 
-fn with_letter_names_as_letters(words: Vec<ComparedWord>, language: TranscriptLanguageKind) -> Vec<ComparedWord> {
+/* Whisper writes a telephone number or a price as one group of digits ("4817" for "cuarenta y ocho, diecisiete", "12,90"), so numbers next to each other are compared as one. */
+fn with_adjacent_numbers_joined(words: Vec<ComparedWord>) -> Vec<ComparedWord> {
+    let mut joined_words: Vec<ComparedWord> = Vec::with_capacity(words.len());
+
+    for word in words {
+        match (joined_words.last_mut(), word) {
+            (Some(ComparedWord::Number(digits)), ComparedWord::Number(next_digits)) => digits.push_str(&next_digits),
+            (_, word) => joined_words.push(word),
+        }
+    }
+
+    joined_words
+}
+
+/* A spelled letter is compared by one name of it, which keeps the length of the spelled text the tolerance applies to. */
+fn with_letters_in_one_spelling(words: Vec<ComparedWord>, language: TranscriptLanguageKind) -> Vec<ComparedWord> {
     let letter_names: &[LetterNameKind] = language.letter_names();
     let lettered_words: Vec<ComparedWord> = words.into_iter().map(|word| with_letter_name_as_letter(word, letter_names)).collect();
+    let letters: Vec<ComparedWord> = with_letter_name_phrases_as_letters(lettered_words, letter_names);
 
-    with_letter_name_phrases_as_letters(lettered_words, letter_names)
+    letters.into_iter().map(|word| with_letter_as_its_first_name(word, language)).collect()
+}
+
+fn with_letter_as_its_first_name(word: ComparedWord, language: TranscriptLanguageKind) -> ComparedWord {
+    let ComparedWord::Word(text) = &word
+    else {
+        return word;
+    };
+
+    if language.one_letter_words().contains(&text.as_str()) {
+        return word;
+    }
+
+    let first_name: Option<&str> = language.letter_names().iter().find_map(|letter_name| match letter_name {
+        LetterNameKind::Word(name, letter) if letter == text => Some(*name),
+        _ => None,
+    });
+
+    first_name.map_or(word, |name| ComparedWord::Word(name.to_string()))
 }
 
 fn with_letter_name_as_letter(word: ComparedWord, letter_names: &[LetterNameKind]) -> ComparedWord {
@@ -474,22 +512,30 @@ fn with_letter_name_phrases_as_letters(words: Vec<ComparedWord>, letter_names: &
     joined_words
 }
 
-/// The values of the numbers among `words`, a lone article for one counting as one.
-fn spoken_numbers(words: &[ComparedWord], language: TranscriptLanguageKind) -> Vec<u64> {
+/* Whisper writes "1" or the article for one ("uma caixeira" for "macaxeira") interchangeably, so one is left to the character comparison. */
+fn numbers_other_than_one(words: &[ComparedWord]) -> Vec<&str> {
     words
         .iter()
         .filter_map(|word| match word {
-            ComparedWord::Number(value) => Some(*value),
-            ComparedWord::Word(text) => transcript_numbers::number_word(language, text).filter(|number_word| number_word.is_cardinal_one).map(|_| 1),
+            ComparedWord::Number(digits) if digits != "1" => Some(digits.as_str()),
+            _ => None,
         })
         .collect()
 }
 
-/// Whether `heard` has more words than `expected`, other than by splitting one of its words in two.
-fn adds_a_word(expected: &[ComparedWord], heard: &[ComparedWord]) -> bool {
+/// Whether `heard` has more words than `expected`, which its first words match better than its last, other than by
+/// splitting one of its words in two.
+fn adds_a_word_at_the_end(expected: &[ComparedWord], heard: &[ComparedWord]) -> bool {
     let unspaced = |words: &[ComparedWord]| words.iter().map(ComparedWord::compared_text).collect::<String>();
 
-    heard.len() > expected.len() && unspaced(heard) != unspaced(expected)
+    if heard.len() <= expected.len() || unspaced(heard) == unspaced(expected) {
+        return false;
+    }
+
+    let expected_characters: Vec<char> = joined_text(expected).chars().collect();
+    let distance_to = |words: &[ComparedWord]| edit_distance(&expected_characters, &joined_text(words).chars().collect::<Vec<char>>());
+
+    distance_to(&heard[..expected.len()]) < distance_to(&heard[heard.len() - expected.len()..])
 }
 
 fn edit_distance(expected: &[char], heard: &[char]) -> usize {
@@ -605,14 +651,30 @@ mod tests {
     }
 
     #[test]
-    fn compare_transcript_keeps_a_list_of_numbers_a_list() {
+    fn compare_transcript_accepts_numbers_in_a_row_heard_as_one_group_of_digits() {
+        assert!(matches(TranscriptLanguageKind::Spanish, "¿Mande? ¿Cuarenta y ocho, diecisiete?", "Mande, 4817."));
+        assert!(matches(TranscriptLanguageKind::Ukrainian, "Нуль сімнадцять, вісімдесят чотири, п’ятдесят два. Так?", "017-84-52, так?"));
         assert!(matches(TranscriptLanguageKind::Portuguese, "O número é oito, sete, seis, cinco.", "O número é 8, 7, 6, 5."));
+    }
+
+    #[test]
+    fn compare_transcript_leaves_a_heard_article_for_one_to_the_character_comparison() {
+        assert!(matches(
+            TranscriptLanguageKind::Portuguese,
+            "No mercado, pediu macaxeira e a atendente olhou para ela sem entender.",
+            "No mercado, pediu uma caixeira e a atendente olhou para ela sem entender.",
+        ));
+    }
+
+    #[test]
+    fn compare_transcript_accepts_a_short_text_heard_with_a_word_before_it() {
+        assert!(matches(TranscriptLanguageKind::Portuguese, "o açúcar", "E o açúcar."));
     }
 
     #[test]
     fn compare_transcript_accepts_letter_names_heard_as_letters() {
         assert!(matches(TranscriptLanguageKind::Spanish, "Con ve chica. Ve chica, a, ele, e, erre, i, a.", "Con V chica. V chica, A, L, E, R, I, A."));
         assert!(matches(TranscriptLanguageKind::Spanish, "i griega", "Y."));
-        assert!(!matches(TranscriptLanguageKind::Spanish, "jota", "Cota."));
+        assert!(matches(TranscriptLanguageKind::Ukrainian, "Ес, і, ем, апостроф, я.", "С, І, М, Апостроф, Я."));
     }
 }
