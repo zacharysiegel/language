@@ -5,7 +5,7 @@ use shared::AppError;
 
 /* ITU-R BS.1770 integrated loudness of the speech, the level the AES recommends for spoken-word streams, and a true-peak ceiling that leaves room for the overshoot of AAC encoding. */
 const TARGET_LOUDNESS_LUFS: f64 = -18.0;
-const TRUE_PEAK_CEILING_DBTP: f64 = -1.5;
+pub const TRUE_PEAK_CEILING_DBTP: f64 = -1.5;
 const LOUDNESS_TOLERANCE_LU: f64 = 0.2;
 const ADJUSTMENT_ROUND_LIMIT: usize = 4;
 const LIMITER_LOOKAHEAD_SECONDS: f64 = 0.002;
@@ -73,16 +73,20 @@ pub fn normalized(samples: &[f32], speech: Range<usize>, sample_rate: u32) -> Re
 }
 
 /* Limiting lowers the level between the peaks too, so rounds that end short of the target settle for the ceiling. */
-fn within_true_peak_ceiling(mut output: Vec<f32>, sample_rate: u32) -> Result<Vec<f32>, AppError> {
+fn within_true_peak_ceiling(output: Vec<f32>, sample_rate: u32) -> Result<Vec<f32>, AppError> {
     let true_peak_excess: f64 = measure_loudness(&output, sample_rate)?.true_peak_dbtp - TRUE_PEAK_CEILING_DBTP;
 
     if true_peak_excess > 0.0 {
-        let scale: f32 = decibels_to_amplitude(-true_peak_excess);
-
-        output.iter_mut().for_each(|sample| *sample *= scale);
+        return Ok(with_gain(&output, -true_peak_excess));
     }
 
     Ok(output)
+}
+
+pub fn with_gain(samples: &[f32], gain_decibels: f64) -> Vec<f32> {
+    let scale: f32 = decibels_to_amplitude(gain_decibels);
+
+    samples.iter().map(|sample| sample * scale).collect()
 }
 
 /* The gain envelope is never above the gain any sample needs to stay under the ceiling. */

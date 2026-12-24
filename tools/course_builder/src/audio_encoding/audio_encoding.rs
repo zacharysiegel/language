@@ -6,7 +6,7 @@ use std::process::{Child, Command, ExitStatus, Output, Stdio};
 
 use shared::AppError;
 
-use crate::audio_encoding::loudness_normalization;
+use crate::audio_encoding::loudness_normalization::{self, LoudnessMeasurement};
 use crate::audio_encoding::silence_margins::{self, FramedSpeech};
 
 pub const AUDIO_FILE_EXTENSION: &str = "m4a";
@@ -15,6 +15,7 @@ pub const PARTIAL_FILE_EXTENSION: &str = "m4a.part";
 const OUTPUT_SAMPLE_RATE: u32 = 24_000;
 const OUTPUT_BIT_RATE: &str = "48k";
 const SAMPLE_BYTES: usize = 4;
+const ENCODING_OVERSHOOT_MARGIN_DECIBELS: f64 = 0.2;
 
 fn output_arguments(command: &mut Command, partial_path: &Path) {
     command
@@ -56,22 +57,56 @@ fn decode_mono_samples(input_path: &Path, sample_rate: u32) -> Result<Vec<f32>, 
 pub fn encode_samples(samples: &[f32], sample_rate: u32, destination: &Path) -> Result<(), AppError> {
     let finished_samples: Vec<f32> = finished_speech(samples, sample_rate)?;
     let partial_path: PathBuf = destination.with_extension(PARTIAL_FILE_EXTENSION);
+
+    encode_into(&finished_samples, sample_rate, &partial_path)?;
+
+    let encoded_true_peak_excess: f64 = encoded_true_peak_excess(&partial_path)?;
+
+    if encoded_true_peak_excess > 0.0 {
+        let quieter_samples: Vec<f32> = loudness_normalization::with_gain(&finished_samples, -(encoded_true_peak_excess + ENCODING_OVERSHOOT_MARGIN_DECIBELS));
+
+        encode_into(&quieter_samples, sample_rate, &partial_path)?;
+    }
+
+    fs::rename(&partial_path, destination)?;
+
+    Ok(())
+}
+
+fn encode_into(samples: &[f32], sample_rate: u32, partial_path: &Path) -> Result<(), AppError> {
     let mut command: Command = Command::new("ffmpeg");
 
     command
         .args(["-v", "error", "-y", "-f", "f32le", "-ar"])
         .arg(sample_rate.to_string())
         .args(["-ac", "1", "-i", "pipe:0"]);
-    output_arguments(&mut command, &partial_path);
+    output_arguments(&mut command, partial_path);
 
     let mut child: Child = command.stdin(Stdio::piped()).spawn()?;
-    let sample_bytes: Vec<u8> = finished_samples.iter().flat_map(|sample| sample.to_le_bytes()).collect();
+    let sample_bytes: Vec<u8> = samples.iter().flat_map(|sample| sample.to_le_bytes()).collect();
 
     if let Some(mut standard_input) = child.stdin.take() {
         standard_input.write_all(&sample_bytes)?;
     }
 
-    finish_encode(child.wait()?, &partial_path, destination)
+    let status: ExitStatus = child.wait()?;
+
+    if !status.success() {
+        // The partial file may not exist when ffmpeg failed before writing.
+        let _ = fs::remove_file(partial_path);
+
+        return Err(AppError::from(format!("ffmpeg exited unsuccessfully; [status={status}]")));
+    }
+
+    Ok(())
+}
+
+/* AAC encoding raises some peaks by a few decibels, so the ceiling is checked again on the encoded clip. */
+fn encoded_true_peak_excess(encoded_path: &Path) -> Result<f64, AppError> {
+    let decoded_samples: Vec<f32> = decode_mono_samples(encoded_path, OUTPUT_SAMPLE_RATE)?;
+    let measurement: LoudnessMeasurement = loudness_normalization::measure_loudness(&decoded_samples, OUTPUT_SAMPLE_RATE)?;
+
+    Ok(measurement.true_peak_dbtp - loudness_normalization::TRUE_PEAK_CEILING_DBTP)
 }
 
 fn finished_speech(samples: &[f32], sample_rate: u32) -> Result<Vec<f32>, AppError> {
@@ -84,17 +119,4 @@ fn finished_speech(samples: &[f32], sample_rate: u32) -> Result<Vec<f32>, AppErr
     let framed_range: Range<usize> = framed_speech.speech.clone();
 
     loudness_normalization::normalized(&framed_speech.samples, framed_range, sample_rate)
-}
-
-fn finish_encode(status: ExitStatus, partial_path: &Path, destination: &Path) -> Result<(), AppError> {
-    if !status.success() {
-        // The partial file may not exist when ffmpeg failed before writing.
-        let _ = fs::remove_file(partial_path);
-
-        return Err(AppError::from(format!("ffmpeg exited unsuccessfully; [status={status}]")));
-    }
-
-    fs::rename(partial_path, destination)?;
-
-    Ok(())
 }
