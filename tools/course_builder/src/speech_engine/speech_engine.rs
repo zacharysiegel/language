@@ -22,6 +22,7 @@ pub struct VoiceProfile {
 #[derive(Debug, Clone, PartialEq)]
 pub struct ResolvedUtterance {
     pub language: &'static SpeechLanguage,
+    pub persona: PersonaKind,
     pub profile: VoiceProfile,
     pub text: String,
 }
@@ -126,6 +127,7 @@ mod tests {
         for language in crate::speech_engine::SPEECH_LANGUAGES {
             let voices: &PersonaVoices = &language.zonos.as_ref().unwrap().voices;
             let profiles: Vec<&VoiceProfile> = std::iter::once(&voices.narrator)
+                .chain(language.zonos.as_ref().unwrap().narrator_fallbacks)
                 .chain(voices.female_speakers)
                 .chain(voices.male_speakers)
                 .chain(voices.listening_pool)

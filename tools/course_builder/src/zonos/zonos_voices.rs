@@ -216,20 +216,23 @@ fn encode_voice(models_directory: &Path, encoder_files: &SpeakerEncoderFiles, vo
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::speech_engine::{self, LISTENING_PERSONA_COUNT, PersonaKind, SpeechEngineKind};
+    use crate::speech_engine::{self, LISTENING_PERSONA_COUNT, PersonaKind, VoiceProfile, ZonosSpeech};
 
     #[test]
-    fn every_zonos_persona_voice_is_in_the_registry() {
+    fn every_zonos_voice_a_persona_can_speak_in_is_in_the_registry() {
         for language in speech_engine::SPEECH_LANGUAGES {
+            let zonos: &ZonosSpeech = language.zonos.as_ref().unwrap();
             let personas: Vec<PersonaKind> = [PersonaKind::Narrator, PersonaKind::FemaleSpeaker(0), PersonaKind::FemaleSpeaker(1), PersonaKind::MaleSpeaker(0), PersonaKind::MaleSpeaker(1)]
                 .into_iter()
                 .chain((0..LISTENING_PERSONA_COUNT).map(PersonaKind::ListeningExercise))
                 .collect();
 
             for persona in personas {
-                let voice_id: &str = SpeechEngineKind::Zonos.profile_for(language, persona).unwrap().voice_id;
+                let voice_order: Vec<VoiceProfile> = zonos.voice_order_for(persona);
 
-                assert!(voice_source(voice_id).is_ok(), "{voice_id}");
+                for profile in voice_order {
+                    assert!(voice_source(profile.voice_id).is_ok(), "{}", profile.voice_id);
+                }
             }
         }
     }

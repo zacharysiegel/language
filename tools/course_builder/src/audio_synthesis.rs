@@ -99,6 +99,7 @@ fn resolve(engine: SpeechEngineKind, utterance: &Utterance) -> Result<Option<Res
 
     Ok(profile.map(|profile| ResolvedUtterance {
         language,
+        persona: utterance.persona,
         profile,
         text: utterance.text.clone(),
     }))

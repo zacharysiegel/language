@@ -1,7 +1,7 @@
 use shared::AppError;
 use shared::course;
 
-use crate::speech_engine::VoiceProfile;
+use crate::speech_engine::{PersonaKind, VoiceProfile};
 use crate::zonos::transcript_language::TranscriptLanguageKind;
 use crate::zonos::transcript_match::TranscriptTolerance;
 
@@ -35,6 +35,25 @@ pub struct ZonosSpeech {
     pub transcript_tolerance: TranscriptTolerance,
     /// Each `voice_id` names a voice of the ZONOS voice registry, and each speed is 1.0: ZONOS3-Mini speaks at the rate it chooses.
     pub voices: PersonaVoices,
+    /// The voices that narrate, in order, a clip the narrator's voice does not speak recognizably.
+    pub narrator_fallbacks: &'static [VoiceProfile],
+}
+
+impl ZonosSpeech {
+    /// The persona's voice, then the voices that speak for it, in order, when no recording in the voices before them
+    /// passes the recognition check.
+    pub fn voice_order_for(&self, persona: PersonaKind) -> Vec<VoiceProfile> {
+        match persona {
+            PersonaKind::Narrator => std::iter::once(self.voices.narrator).chain(self.narrator_fallbacks.iter().copied()).collect(),
+            PersonaKind::FemaleSpeaker(index) => rotated_from(self.voices.female_speakers, index),
+            PersonaKind::MaleSpeaker(index) => rotated_from(self.voices.male_speakers, index),
+            PersonaKind::ListeningExercise(index) => rotated_from(self.voices.listening_pool, index),
+        }
+    }
+}
+
+fn rotated_from(voices: &[VoiceProfile], start: usize) -> Vec<VoiceProfile> {
+    (0..voices.len()).map(|offset| voices[(start + offset) % voices.len()]).collect()
 }
 
 /// What the speech engines need to speak one target language.
@@ -104,6 +123,7 @@ pub const BRAZILIAN_PORTUGUESE: SpeechLanguage = SpeechLanguage {
                 profile("pt_br_female_3", 1.0),
             ],
         },
+        narrator_fallbacks: &[profile("pt_br_male_2", 1.0)],
     }),
     macos_voices: PersonaVoices {
         narrator: profile("Luciana", 1.0),
@@ -184,6 +204,7 @@ pub const MEXICAN_SPANISH: SpeechLanguage = SpeechLanguage {
                 profile("es_419_male_2", 1.0),
             ],
         },
+        narrator_fallbacks: &[profile("es_419_female_2", 1.0)],
     }),
     macos_voices: PersonaVoices {
         narrator: profile("Paulina", 1.0),
@@ -251,6 +272,7 @@ pub const FRENCH: SpeechLanguage = SpeechLanguage {
                 profile("fr_fr_female_3", 1.0),
             ],
         },
+        narrator_fallbacks: &[profile("fr_fr_male_1", 1.0)],
     }),
     macos_voices: PersonaVoices {
         narrator: profile("Thomas", 1.0),
@@ -314,6 +336,7 @@ pub const GERMAN: SpeechLanguage = SpeechLanguage {
                 profile("de_de_male_3", 1.0),
             ],
         },
+        narrator_fallbacks: &[profile("de_de_male_2", 1.0)],
     }),
     macos_voices: PersonaVoices {
         narrator: profile("Anna", 1.0),
@@ -376,6 +399,7 @@ pub const RUSSIAN: SpeechLanguage = SpeechLanguage {
                 profile("ru_ru_male_3", 1.0),
             ],
         },
+        narrator_fallbacks: &[profile("ru_ru_male_2", 1.0)],
     }),
     macos_voices: PersonaVoices {
         narrator: profile("Milena (Enhanced)", 1.0),
@@ -418,6 +442,7 @@ pub const UKRAINIAN: SpeechLanguage = SpeechLanguage {
                 profile("uk_ua_male_2", 1.0),
             ],
         },
+        narrator_fallbacks: &[profile("uk_ua_female_2", 1.0)],
     }),
     macos_voices: PersonaVoices {
         narrator: profile("Lesya (Enhanced)", 1.0),
@@ -444,4 +469,22 @@ pub fn speech_language(language_tag: &str) -> Result<&'static SpeechLanguage, Ap
         .into_iter()
         .find(|language| language.language_tag == language_tag)
         .ok_or_else(|| AppError::from(format!("no speech voices are set up for the language; [language={language_tag}]")))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn voice_order_for_follows_the_narrator_with_its_fallbacks_and_a_speaker_with_the_rest_of_its_list() {
+        let zonos: &ZonosSpeech = FRENCH.zonos.as_ref().unwrap();
+        let narrator_order: Vec<VoiceProfile> = zonos.voice_order_for(PersonaKind::Narrator);
+        let second_female_order: Vec<VoiceProfile> = zonos.voice_order_for(PersonaKind::FemaleSpeaker(1));
+
+        assert_eq!(narrator_order[0], zonos.voices.narrator);
+        assert_eq!(&narrator_order[1..], zonos.narrator_fallbacks);
+        assert_eq!(second_female_order[0], zonos.voices.female_speakers[1]);
+        assert_eq!(second_female_order.len(), zonos.voices.female_speakers.len());
+        assert_eq!(second_female_order.last(), zonos.voices.female_speakers.first());
+    }
 }
