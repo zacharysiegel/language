@@ -104,16 +104,11 @@ pub fn compare_transcript(spoken_text: &str, transcript: &str, language: Transcr
     }
 }
 
-/* Recognition spells words that sound alike in either spelling ("où" and "ou", "ё" and "е"), so both sides drop the accents of Latin letters the language does not keep, and use е; numbers become digits, which Whisper writes for them, and a letter and its names one name. */
-/// Lowercase words separated by single spaces, without punctuation, stress marks or the accents the language does not keep.
-pub fn normalized_for_comparison(text: &str, language: TranscriptLanguageKind) -> String {
-    joined_text(&compared_words(text, language))
-}
-
 fn joined_text(words: &[ComparedWord]) -> String {
     words.iter().map(ComparedWord::compared_text).collect::<Vec<&str>>().join(" ")
 }
 
+/* Recognition spells words that sound alike in either spelling ("où" and "ou", "ё" and "е"), so both sides drop the accents of Latin letters the language does not keep, and use е; numbers become digits, which Whisper writes for them, and a letter and its names one name. */
 fn compared_words(text: &str, language: TranscriptLanguageKind) -> Vec<ComparedWord> {
     let text_without_symbols: String = language.currency_symbols().iter().fold(text.to_string(), |text, symbol| text.replace(symbol, " "));
     let folded_text: String = folded_letters(&text_without_symbols, language);
@@ -564,6 +559,10 @@ fn edit_distance(expected: &[char], heard: &[char]) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn normalized_for_comparison(text: &str, language: TranscriptLanguageKind) -> String {
+        joined_text(&compared_words(text, language))
+    }
 
     const TOLERANCE: TranscriptTolerance = TranscriptTolerance {
         maximum_sentence_character_error_proportion: 0.1,
