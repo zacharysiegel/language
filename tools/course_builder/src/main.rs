@@ -25,7 +25,7 @@ mod work_pool;
 mod workspace;
 mod zonos;
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Args, Parser, Subcommand};
@@ -37,7 +37,8 @@ use crate::cors_command::CorsActionKind;
 use crate::publish_command::{PublishOptions, RepositoryLocationKind};
 use crate::speech_engine::SpeechEngineKind;
 use crate::workspace::WorkspacePaths;
-use crate::zonos::zonos_voices;
+use crate::zonos::zonos_models::ZonosRuntimeState;
+use crate::zonos::{zonos_models, zonos_voices};
 
 #[derive(Parser)]
 #[command(about = "Validates the course data, builds each course into a publication of SQLite shards and recordings, and publishes them")]
@@ -280,12 +281,22 @@ fn main() -> ExitCode {
     }
 }
 
-fn chosen_engines(named: Vec<SpeechEngineKind>) -> Vec<SpeechEngineKind> {
-    if named.is_empty() {
-        return SpeechEngineKind::ALL.to_vec();
+/* With no engine named, an engine whose runtime this machine has not built is left out rather than failing the build. */
+fn chosen_engines(named: Vec<SpeechEngineKind>, models_directory: &Path) -> Vec<SpeechEngineKind> {
+    if !named.is_empty() {
+        return named;
     }
 
-    named
+    let zonos_runtime: ZonosRuntimeState = zonos_models::zonos_runtime_state(models_directory);
+
+    if zonos_runtime == ZonosRuntimeState::MissingOrStale {
+        log::warn!("leaving out the zonos engine: its runtime is missing or from another commit; run ./scripts/build/build-zonos-runtime.sh");
+    }
+
+    SpeechEngineKind::ALL
+        .into_iter()
+        .filter(|engine| *engine != SpeechEngineKind::Zonos || zonos_runtime == ZonosRuntimeState::Built)
+        .collect()
 }
 
 fn test_course_inclusion(include_test_courses: bool) -> TestCourseInclusionKind {
@@ -323,7 +334,7 @@ fn run(command: CommandKind) -> Result<bool, AppError> {
             &paths,
             &BuildOptions {
                 course_id: arguments.course_id,
-                engines: chosen_engines(arguments.engines),
+                engines: chosen_engines(arguments.engines, &paths.models_directory),
                 skip_audio: arguments.skip_audio,
                 allow_missing: arguments.allow_missing,
                 test_course_inclusion: test_course_inclusion(arguments.include_test_courses),

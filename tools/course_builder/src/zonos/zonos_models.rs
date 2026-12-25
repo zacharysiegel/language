@@ -87,14 +87,30 @@ pub fn ensure_speaker_encoder_files(models_directory: &Path) -> Result<SpeakerEn
     })
 }
 
-fn built_runtime_directory(models_directory: &Path) -> Result<PathBuf, AppError> {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ZonosRuntimeState {
+    Built,
+    MissingOrStale,
+}
+
+pub fn zonos_runtime_state(models_directory: &Path) -> ZonosRuntimeState {
     let runtime_directory: PathBuf = models_directory.join(RUNTIME_DIRECTORY);
     let built_commit: String = fs::read_to_string(runtime_directory.join(RUNTIME_COMMIT_FILE_NAME)).unwrap_or_default();
     let programs_exist: bool = [SERVER_PROGRAM_NAME, SPEAKER_ENCODER_PROGRAM_NAME]
         .iter()
         .all(|program_name| runtime_directory.join(RUNTIME_BUILD_DIRECTORY).join(program_name).exists());
 
-    if built_commit.trim() != ZONOS_RUNTIME_COMMIT || !programs_exist {
+    if built_commit.trim() == ZONOS_RUNTIME_COMMIT && programs_exist {
+        return ZonosRuntimeState::Built;
+    }
+
+    ZonosRuntimeState::MissingOrStale
+}
+
+fn built_runtime_directory(models_directory: &Path) -> Result<PathBuf, AppError> {
+    let runtime_directory: PathBuf = models_directory.join(RUNTIME_DIRECTORY);
+
+    if zonos_runtime_state(models_directory) == ZonosRuntimeState::MissingOrStale {
         return Err(AppError::from(format!(
             "the ZONOS runtime is missing or from another commit; run ./scripts/build/build-zonos-runtime.sh; [directory={} commit={ZONOS_RUNTIME_COMMIT}]",
             runtime_directory.display(),
